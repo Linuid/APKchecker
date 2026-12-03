@@ -1,0 +1,135 @@
+{
+ "source": "ChampDB, ConstantDB Names/Champs and PointsTable, VuStringAsset/en",
+ "points": [
+  25,
+  20,
+  16,
+  13,
+  11,
+  10,
+  9,
+  8,
+  7,
+  6,
+  5,
+  4,
+  3,
+  2,
+  1
+ ],
+ "cups": [
+  {
+   "id": "ChampA",
+   "name": "Sandcrab Sprint",
+   "image": "ui/cups/ChampA.webp",
+   "laps": 2,
+   "timeLimit": 20,
+   "events": [
+    "VillageA",
+    "BeachB",
+    "IceB",
+    "JungleA",
+    "VillageC"
+   ]
+  },
+  {
+   "id": "ChampB",
+   "name": "Seahorse Sprint",
+   "image": "ui/cups/ChampB.webp",
+   "laps": 2,
+   "timeLimit": 20,
+   "events": [
+    "VillageB",
+    "BeachA",
+    "SwampB",
+    "CaveA",
+    "UnderwaterA"
+   ]
+  },
+  {
+   "id": "ChampC",
+   "name": "Shark Sprint",
+   "image": "ui/cups/ChampC.webp",
+   "laps": 2,
+   "timeLimit": 20,
+   "events": [
+    "IceA",
+    "LavaA",
+    "AlienA",
+    "SwampA",
+    "IceLavaA"
+   ]
+  },
+  {
+   "id": "ChampD",
+   "name": "Dolphin Derby",
+   "image": "ui/cups/ChampD.webp",
+   "laps": 2,
+   "timeLimit": 20,
+   "events": [
+    "VillageB",
+    "BeachA",
+    "JungleA",
+    "VillageA",
+    "CaveA",
+    "BeachB",
+    "VillageC"
+   ]
+  },
+  {
+   "id": "ChampE",
+   "name": "Dino Derby",
+   "image": "ui/cups/ChampE.webp",
+   "laps": 2,
+   "timeLimit": 20,
+   "events": [
+    "IceA",
+    "SwampB",
+    "UnderwaterA",
+    "IceB",
+    "LavaA",
+    "SwampA",
+    "AlienA",
+    "IceLavaA"
+   ]
+  },
+  {
+   "id": "ChampF",
+   "name": "Ultimate Cup",
+   "image": "ui/cups/ChampF.webp",
+   "laps": 2,
+   "timeLimit": 20,
+   "events": [
+    "BeachB",
+    "VillageA",
+    "IceB",
+    "SwampB",
+    "JungleA",
+    "VillageC",
+    "SwampA",
+    "UnderwaterA",
+    "LavaA",
+    "VillageB",
+    "AlienA",
+    "BeachA",
+    "IceA",
+    "CaveA",
+    "IceLavaA"
+   ]
+  }
+ ],
+ "strings": {
+  "heading": "Choose Championship",
+  "footer": "Choose the Championship you want to play.",
+  "resultsHeader": "Race Results",
+  "resultsEvent": "EVENT [[CHAMP_EVENT_NUMBER]] of [[CHAMP_TOTAL_EVENTS]]",
+  "standingsHeader": "Championship Standings",
+  "standingsNext": "Next: [[CHAMP_NEXT_TRACK_NAME]]",
+  "standingsEvent": "EVENT [[CHAMP_NEXT_EVENT_NUMBER]] of [[CHAMP_TOTAL_EVENTS]]",
+  "quitHeading": "Are You Sure?",
+  "quitBody": "If you quit this championship, you'll have to start over from the beginning.\n\nAre you sure you want to quit?",
+  "dnf": "DNF",
+  "leave": "Leave",
+  "continue": "Continue"
+ }
+}

@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Beach Buggy Racing</title>
+  <link rel="preload" href="assets/fonts/Title.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" href="assets/ui/loading_flag.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0050e0">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/online.css">
+  <link rel="stylesheet" href="styles/podium.css">
+  <link rel="stylesheet" href="styles/touch.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Loading screen: shown until the title scene has loaded -->
+  <section id="loading" class="loading" aria-label="Loading">
+    <img class="loading__logo" src="assets/ui/logo.png" alt="Beach Buggy Racing">
+    <div class="loading__bar">
+      <img class="loading__flag loading__flag--start" src="assets/ui/loading_flag.png" alt="">
+      <div class="loading__track" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="loading__fill"></div>
+      </div>
+      <img class="loading__flag loading__flag--end" src="assets/ui/loading_flag.png" alt="">
+    </div>
+    <p class="loading__text outlined">Loading<span class="loading__dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+  </section>
+
+  <!-- Home screen: the game's title screen (Screens/Title). Everything sits where the game puts
+       it: at (--x, --y) in its 1080 x 720 layout, pushed towards a screen edge on wider screens
+       by the anchor's ratio. -->
+  <section id="home" class="screen home" hidden>
+    <img class="home__logo ui" style="--x: 540; --y: 250" src="assets/ui/logo.png" alt="Beach Buggy Racing">
+    <p class="home__version ui anchor-left anchor-top small-font" style="--x: 22; --y: 16"></p>
+    <a class="home__update ui anchor-left anchor-top small-font" style="--x: 22; --y: 56" target="_blank" rel="noopener" hidden></a>
+
+    <nav class="home__menu" aria-label="Main menu">
+      <button class="game-button square-button tex-square-b ui anchor-left anchor-bottom" data-action="settings"
+              style="--x: 110; --y: 600; --ratio-x: .6; --label-y: 75">
+        <span class="game-button__image"></span>
+        <img class="game-button__icon" src="assets/ui/icon_settings.png" alt="">
+        <span class="game-button__label outlined">Settings</span>
+      </button>
+      <button class="game-button square-button tex-square-whatsapp flip-image-y ui anchor-left anchor-bottom" data-action="whatsapp"
+              style="--x: 300; --y: 600; --ratio-x: .4; --label-y: 75" aria-label="Join our WhatsApp group">
+        <span class="game-button__image"></span>
+        <img class="game-button__icon icon-whatsapp" src="assets/ui/icon_whatsapp.png" alt="">
+        <span class="game-button__label outlined">WhatsApp</span>
+      </button>
+      <button class="game-button square-button tex-square-a ui anchor-left anchor-bottom" data-action="telegram"
+              style="--x: 490; --y: 600; --ratio-x: .2; --label-y: 75" aria-label="Join our Telegram group">
+        <span class="game-button__image"></span>
+        <img class="game-button__icon icon-whatsapp" src="assets/ui/icon_telegram.png" alt="">
+        <span class="game-button__label outlined">Telegram</span>
+      </button>
+      <button class="game-button play-button tex-play ui anchor-right anchor-bottom" data-action="play"
+              style="--x: 920; --y: 605; --ratio-x: .5">
+        <span class="game-button__image"></span>
+        <img class="game-button__icon" src="assets/ui/icon_flag.png" alt="">
+        <span class="game-button__label outlined">Play</span>
+      </button>
+    </nav>
+
+    <p class="pad-hint" aria-hidden="true"><span class="pad-glyph pad-glyph--a">A</span> Select</p>
+    <p class="players-online ui anchor-right anchor-top" style="--x: 1060; --y: 22" hidden>
+      <span class="players-online__dot"></span><span class="players-online__count button-font"></span><span class="players-online__label small-font"></span>
+    </p>
+  </section>
+
+  <!-- Main menu: the game's Screens/MainMenu, opened by Play, with this remake's three modes:
+       Quick Race, LAN Multiplayer (this remake's own icon) and Online Multiplayer (its icon is the
+       game's Split Screen one). -->
+  <section id="main-menu" class="screen main-menu" hidden>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+    <button class="game-button round-button tex-play ui anchor-left anchor-bottom" data-action="quick-race"
+            style="--x: 230; --y: 610; --ratio-x: .18">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_quick_race.png" alt="">
+      <span class="game-button__label button-font">Quick Race</span>
+    </button>
+    <button class="game-button round-button round-button--lan tex-play ui anchor-bottom" data-action="lan"
+            style="--x: 540; --y: 610">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_lan.svg" alt="">
+      <span class="game-button__label button-font">LAN Multiplayer</span>
+    </button>
+    <button class="game-button round-button round-button--online tex-play ui anchor-right anchor-bottom" data-action="online"
+            style="--x: 850; --y: 610; --ratio-x: .18">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_split_screen.png" alt="">
+      <span class="game-button__label button-font">Online Multiplayer</span>
+    </button>
+    <p class="players-online ui anchor-right anchor-top" style="--x: 1060; --y: 22" hidden>
+      <span class="players-online__dot"></span><span class="players-online__count button-font"></span><span class="players-online__label small-font"></span>
+    </p>
+  </section>
+
+  <!-- Quick Race: the game's Screens/QuickRace_StageSelect and QuickRace_TrackSelect. quick-race.js
+       fills the card lists (card-list.js) and the footer's hint. -->
+  <section id="quick-race-stage" class="screen quick-race" hidden>
+    <div class="card-list" aria-label="Engine class"></div>
+    <div class="footer"><div class="footer-bar"></div><p class="footer-text medium-font"></p></div>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+  </section>
+
+  <section id="quick-race-track" class="screen quick-race" hidden>
+    <div class="card-list" aria-label="Track"></div>
+    <div class="footer"><div class="footer-bar"></div><p class="footer-text medium-font"></p></div>
+    <img class="stage-badge" alt="1000 HP">
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+  </section>
+
+  <!-- Car select: the game's Screens/QuickRace_CarSelect (its UI/CarDriver_Config), with this
+       remake's paint step. car-select.js runs it; car-view.js draws the car in the panel. Each
+       step has its own name at the top and hint in the footer. -->
+  <section id="car-select" class="screen car-select" hidden>
+    <div class="car-panel">
+      <canvas class="car-panel__view"></canvas>
+    </div>
+    <p class="car-select__title lounge-name-font" data-step="car"></p>
+    <p class="car-select__title lounge-name-font" data-step="driver"></p>
+    <p class="car-select__title lounge-name-font" data-step="paint"></p>
+    <button class="game-button arrow-button tex-small ui" data-action="prev" style="--x: 100; --y: 350" aria-label="Previous">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/arrow_left.png" alt="">
+    </button>
+    <button class="game-button arrow-button arrow-button--right tex-small ui" data-action="next" style="--x: 980; --y: 350" aria-label="Next">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/arrow_left.png" alt="">
+    </button>
+    <button class="game-button select-button tex-large ui anchor-bottom" data-action="select" style="--x: 540; --y: 599; --ratio-y: .25">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Select</span>
+    </button>
+    <div class="footer footer--bar"><div class="footer-bar"></div></div>
+    <div class="footer" data-step="car"><p class="footer-text medium-font"></p></div>
+    <div class="footer" data-step="driver"><p class="footer-text medium-font"></p></div>
+    <div class="footer" data-step="paint"><p class="footer-text medium-font"></p></div>
+    <img class="stage-badge" src="assets/ui/stage_3.png" alt="1000 HP">
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+  </section>
+
+  <!-- Online Multiplayer (online/online-screen.js): the player's name at the top, the public races
+       (online/room-list.js fills the list, live), and Quick Join, Create Room and Join with Code.
+       The text fields are the game's Large frame with the text typed in its lettering. -->
+  <section id="online" class="screen online" hidden>
+    <p class="online__label online__label--right button-font ui" style="--x: 395; --y: 58">Your Name</p>
+    <div class="text-field ui" data-part="name" style="--x: 650; --y: 58; --w: 480" tabindex="-1">
+      <span class="text-field__frame"></span>
+      <input class="text-field__input button-font" type="text" autocomplete="nickname" spellcheck="false" placeholder="Type your name" aria-label="Your name">
+    </div>
+    <div class="room-list ui" style="--x: 30; --y: 118" tabindex="-1" aria-label="Public races">
+      <div class="room-list__window"><div class="room-list__rows"></div></div>
+      <p class="room-list__message medium-font"></p>
+      <span class="room-list__more room-list__more--up" hidden></span>
+      <span class="room-list__more room-list__more--down" hidden></span>
+    </div>
+    <button class="game-button online-button tex-large ui" data-action="quick" style="--x: 890; --y: 165">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Quick Join</span>
+    </button>
+    <button class="game-button online-button tex-large ui" data-action="create" style="--x: 890; --y: 270">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Create Room</span>
+    </button>
+    <p class="online__label button-font ui" style="--x: 890; --y: 362">Room Code</p>
+    <div class="text-field text-field--code ui" data-part="code" style="--x: 890; --y: 432; --w: 300" tabindex="-1">
+      <span class="text-field__frame"></span>
+      <input class="text-field__input hud-medium-font" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="____" aria-label="Room code">
+    </div>
+    <button class="game-button online-button tex-large ui" data-action="join" style="--x: 890; --y: 532">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Join with Code</span>
+    </button>
+    <p class="players-online players-online--left ui" style="--x: 30; --y: 584" hidden>
+      <span class="players-online__dot"></span><span class="players-online__count button-font"></span><span class="players-online__label small-font"></span>
+    </p>
+    <div class="footer"><div class="footer-bar"></div><p class="footer-text medium-font"></p></div>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+  </section>
+
+  <!-- LAN Multiplayer (lan/lan-screen.js): Online Multiplayer's layout for games on the same Wi-Fi:
+       the player's name, the games heard on the LAN (online/room-list.js's rows), Host Game, and
+       the Host Address field with Join with Address. -->
+  <section id="lan" class="screen online lan" hidden>
+    <p class="online__label online__label--right button-font ui" style="--x: 395; --y: 58">Your Name</p>
+    <div class="text-field ui" data-part="name" style="--x: 650; --y: 58; --w: 480" tabindex="-1">
+      <span class="text-field__frame"></span>
+      <input class="text-field__input button-font" type="text" autocomplete="nickname" spellcheck="false" placeholder="Type your name" aria-label="Your name">
+    </div>
+    <div class="room-list ui" style="--x: 30; --y: 118" tabindex="-1" aria-label="LAN games">
+      <div class="room-list__window"><div class="room-list__rows"></div></div>
+      <p class="room-list__message medium-font"></p>
+      <span class="room-list__more room-list__more--up" hidden></span>
+      <span class="room-list__more room-list__more--down" hidden></span>
+    </div>
+    <button class="game-button online-button tex-large ui" data-action="host" style="--x: 890; --y: 230">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Host Game</span>
+    </button>
+    <p class="online__label button-font ui" style="--x: 890; --y: 362">Host Address</p>
+    <div class="text-field text-field--address ui" data-part="address" style="--x: 890; --y: 432; --w: 300" tabindex="-1">
+      <span class="text-field__frame"></span>
+      <input class="text-field__input button-font" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.168.1.20" aria-label="Host address">
+    </div>
+    <button class="game-button online-button tex-large ui" data-action="join" style="--x: 890; --y: 532">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Join with Address</span>
+    </button>
+    <div class="footer"><div class="footer-bar"></div><p class="footer-text medium-font"></p></div>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+  </section>
+
+  <!-- The lobby (online/lobby-screen.js): the room's name, its code and Public or Private, Copy
+       Link and the host's Room button, its racers in the game's results rows, the host's switch
+       between Single Race and Championship, the track on a Quick Race track card or the cup on
+       the Choose Championship screen's card (the host's arrows), the host's AI Racers, Choose Car,
+       Ready (the host's Start Race or Start Cup) and the footer's hint. -->
+  <section id="lobby" class="screen lobby" hidden>
+    <p class="lobby__title hud-medium-font ui" style="--x: 455; --y: 40"></p>
+    <p class="lobby__sub ui" style="--x: 455; --y: 96"><span class="small-font">Room Code</span><span class="lobby__code button-font"></span><span class="lobby__visibility host-font"></span></p>
+    <button class="game-button copy-button tex-medium ui" data-action="copy" style="--x: 835; --y: 62">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Copy Link</span>
+    </button>
+    <button class="game-button corner-button tex-small ui anchor-right anchor-top" data-action="room" style="--x: 1020; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_settings.png" alt="">
+      <span class="game-button__label outlined">Room</span>
+    </button>
+    <div class="lobby__panel ui" style="--x: 30; --y: 124">
+      <div class="lobby__rows"></div>
+    </div>
+    <div class="switch lobby__mode ui" data-part="mode" style="--x: 862; --y: 150" tabindex="-1" hidden>
+      <span class="switch__frame"></span>
+      <button class="switch__arrow switch__arrow--left" aria-label="Single Race"><span class="switch__arrow-image"></span></button>
+      <button class="switch__arrow switch__arrow--right" aria-label="Championship"><span class="switch__arrow-image"></span></button>
+      <span class="switch__value button-font"></span>
+    </div>
+    <div class="lobby__track ui" data-part="track" style="--x: 862; --y: 370" tabindex="-1">
+      <div class="lobby__card">
+        <span class="lobby__card-back"></span>
+        <img class="lobby__track-image" alt="">
+        <img class="lobby__track-frame" src="assets/ui/selection_frame.png" alt="">
+        <span class="lobby__track-name button-font"></span>
+        <span class="lobby__card-note small-font"></span>
+      </div>
+      <button class="lobby__arrow lobby__arrow--left" aria-label="Previous track" tabindex="-1"><span class="lobby__arrow-image"></span></button>
+      <button class="lobby__arrow lobby__arrow--right" aria-label="Next track" tabindex="-1"><span class="lobby__arrow-image"></span></button>
+    </div>
+    <button class="game-button lobby-button tex-large ui" data-action="car" style="--x: 180; --y: 590">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Choose Car</span>
+    </button>
+    <div class="checkbox lobby__ai ui" data-part="ai" style="--x: 405; --y: 590" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">AI Racers<span class="checkbox__note small-font">Up to 6 cars</span></span>
+    </div>
+    <button class="game-button lobby-button tex-large ui" data-action="go" style="--x: 870; --y: 590">
+      <span class="game-button__image"></span>
+      <span class="lobby__go-tick"></span>
+      <span class="game-button__label button-font">Ready</span>
+    </button>
+    <div class="footer"><div class="footer-bar"></div><p class="footer-text medium-font"></p></div>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+  </section>
+
+  <!-- Choose Championship (online/cup-select.js): the game's Screens/SplitScreen_ChampSelect, the
+       host's pick of the room's cup: its card list (VuChampListEntity), the engine class badge and
+       the footer's hint. -->
+  <section id="cup-select" class="screen quick-race cup-select" hidden>
+    <div class="card-list" aria-label="Championship"></div>
+    <div class="footer"><div class="footer-bar"></div><p class="footer-text medium-font"></p></div>
+    <img class="stage-badge" src="assets/ui/stage_3.png" alt="1000 HP">
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+  </section>
+
+  <!-- The race's HUD (race-hud.js): the intro's black bars and fades, the start's countdown,
+       PLACE, LAP and the lap line with the drivers' faces, and the place at the finish -->
+  <section id="race-hud" class="race-hud" hidden>
+    <div class="race-hud__fade"></div>
+    <p class="race-hud__notice hud-small-font ui" style="--x: 540; --y: 165" aria-live="polite"></p>
+    <!-- online: news of the other players (who finished, who left) as cards sliding in on the left -->
+    <div class="race-feed ui anchor-left anchor-top" style="--x: 22; --y: 290; --ratio-x: .75; --ratio-y: .5" aria-live="polite"></div>
+    <div class="race-hud__letterbox race-hud__letterbox--top" hidden></div>
+    <div class="race-hud__letterbox race-hud__letterbox--bottom" hidden></div>
+    <div class="race-hud__game" hidden>
+      <p class="race-hud__text race-hud__text--right hud-small-font ui anchor-left anchor-top" style="--x: 130; --y: 45; --ratio-x: .75; --ratio-y: .75">PLACE</p>
+      <p class="race-hud__text race-hud__text--right hud-big-font ui anchor-left anchor-top" data-part="place" style="--x: 180; --y: 60; --ratio-x: .75; --ratio-y: .75">6</p>
+      <p class="race-hud__text hud-medium-font ui anchor-left anchor-top" data-part="places" style="--x: 177; --y: 70; --ratio-x: .75; --ratio-y: .75">/6</p>
+      <p class="race-hud__text race-hud__text--right hud-small-font ui anchor-right anchor-top" style="--x: 920; --y: 45; --ratio-x: .75; --ratio-y: .75">LAP</p>
+      <p class="race-hud__text race-hud__text--right hud-big-font ui anchor-right anchor-top" data-part="lap" style="--x: 970; --y: 60; --ratio-x: .75; --ratio-y: .75">1</p>
+      <p class="race-hud__text hud-medium-font ui anchor-right anchor-top" data-part="laps" style="--x: 967; --y: 70; --ratio-x: .75; --ratio-y: .75">/2</p>
+      <div class="race-hud__line"></div>
+      <span class="race-hud__flag ui anchor-left anchor-top" data-part="flag-start" style="--x: 290; --y: 50; --ratio-x: .5"></span>
+      <span class="race-hud__flag race-hud__flag--finish ui anchor-right anchor-top" data-part="flag-finish" style="--x: 790; --y: 50; --ratio-x: .5"></span>
+      <p class="race-hud__text race-hud__text--right button-below-font ui anchor-left anchor-top" data-part="label-start" style="--x: 330; --y: 75; --ratio-x: .5">START</p>
+      <p class="race-hud__text button-below-font ui anchor-right anchor-top" data-part="label-finish" style="--x: 755; --y: 75; --ratio-x: .5" hidden>FINISH</p>
+      <!-- online: the seconds left to finish once the first player is home (the game's Game Timer) -->
+      <p class="race-hud__timer hud-medium-font ui anchor-top" style="--x: 540; --y: 200; --ratio-y: .5" aria-live="off" hidden></p>
+    </div>
+    <!-- the power-up slot, the driver's ability and hit notices (power-up-hud.js; HUD_Buttons) -->
+    <div class="power-up-hud" hidden>
+      <div class="ability ui anchor-left anchor-top" style="--x: 80; --y: 188; --ratio-y: .5">
+        <span class="ability__ring"></span>
+        <span class="ability__frame"></span>
+        <img class="ability__icon" alt="">
+        <span class="ability__alert" hidden><i></i><i></i><i></i></span>
+      </div>
+      <div class="power-up-slot ui anchor-right anchor-top" style="--x: 1000; --y: 188; --ratio-y: .5">
+        <span class="power-up-slot__frame"></span>
+        <img class="power-up-slot__spin" alt="" hidden>
+        <p class="power-up-slot__charges hud-powerup-font"></p>
+      </div>
+      <div class="hit-notice ui" style="--x: 540; --y: 640" hidden>
+        <img class="hit-notice__face" alt=""><span class="hit-notice__arrow"></span><img class="hit-notice__effect" alt="">
+      </div>
+    </div>
+    <!-- the touch HUD (touch-controls.js; the game's UI/HUD_Buttons on phones): steering, brake,
+         power-up, ability and pause by touch, shown with the game HUD when the touch screen drives -->
+    <div class="touch-hud" hidden></div>
+    <p class="race-hud__start hud-warning-font"></p>
+    <p class="race-hud__finish"><span class="place-finish-font" data-part="finish-number">1</span><span class="place-superscript-font" data-part="finish-suffix">ST</span><span class="race-hud__dnf hud-warning-font" data-part="finish-dnf" hidden>DNF</span></p>
+  </section>
+
+  <!-- After the race: the game's post-game HUD (results.js): the results table, then the stars -->
+  <section id="results" class="screen results" hidden>
+    <div class="results__darken safe-fill"></div>
+    <span class="results__panel-part results__panel-part--left"></span>
+    <span class="results__panel-part results__panel-part--middle"></span>
+    <span class="results__panel-part results__panel-part--right"></span>
+    <p class="results__heading large-font"></p>
+    <div class="results__table"></div>
+    <span class="results__star" style="--sx: -200; --sy: -175; --turn: -5deg" hidden></span>
+    <span class="results__star" style="--sx: -70; --sy: -190; --turn: 0deg" hidden></span>
+    <span class="results__star" style="--sx: 60; --sy: -175; --turn: 5deg" hidden></span>
+    <p class="results__place" hidden><span class="title-font" data-part="number"></span><span class="hud-medium-font" data-part="suffix"></span></p>
+    <button class="game-button continue-button tex-large ui" data-action="continue" style="--x: 540; --y: 620">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Continue</span>
+    </button>
+    <button class="game-button continue-button tex-large ui" data-action="continue-stars" style="--x: 540; --y: 620" hidden>
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Continue</span>
+    </button>
+  </section>
+
+  <!-- After a race of an online cup (cup-results.js): the game's HUDs/SplitScreenPostGameHUD, the
+       race's results with each car's points (the track's picture at the left), then the
+       Championship Standings (the next track's picture at the right), Leave and Continue. -->
+  <section id="cup-results" class="screen cup-results" hidden>
+    <div class="cup-results__darken safe-fill"></div>
+    <div class="cup-results__band"></div>
+    <div class="cup-results__event cup-results__event--left ui anchor-left" style="--x: 10; --y: 203; --ratio-x: .5"><img class="cup-results__event-image" alt=""></div>
+    <div class="cup-results__event cup-results__event--right ui anchor-right" style="--x: 790; --y: 203; --ratio-x: .5"><img class="cup-results__event-image" alt=""></div>
+    <div class="cup-results__group cup-results__panel">
+      <span class="cup-results__panel-part cup-results__panel-part--left"></span>
+      <span class="cup-results__panel-part cup-results__panel-part--middle"></span>
+      <span class="cup-results__panel-part cup-results__panel-part--right"></span>
+      <img class="cup-results__icon cup-results__icon--left" src="assets/ui/event_race.png" alt="">
+      <img class="cup-results__icon cup-results__icon--right" src="assets/ui/event_race.png" alt="">
+      <p class="cup-results__cup large-font"></p>
+    </div>
+    <div class="cup-results__group" data-part="results">
+      <p class="cup-results__header large-font"></p>
+      <div class="cup-results__table"></div>
+      <p class="cup-results__sub cup-results__sub--a medium-font"></p>
+      <p class="cup-results__sub cup-results__sub--b medium-font"></p>
+      <span class="cup-results__arrow cup-results__arrow--left"></span>
+    </div>
+    <div class="cup-results__group" data-part="standings">
+      <p class="cup-results__header large-font"></p>
+      <div class="cup-results__table"></div>
+      <p class="cup-results__sub cup-results__sub--a medium-font"></p>
+      <p class="cup-results__sub cup-results__sub--b medium-font"></p>
+      <span class="cup-results__arrow cup-results__arrow--right"></span>
+    </div>
+    <div class="cup-results__footer"></div>
+    <p class="cup-results__status small-font"></p>
+    <button class="game-button continue-button tex-large ui" data-action="continue" style="--x: 540; --y: 650">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Continue</span>
+    </button>
+    <button class="game-button continue-button tex-large ui" data-action="leave" style="--x: 280; --y: 650" hidden>
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Leave</span>
+    </button>
+    <button class="game-button continue-button tex-large flip-image-x ui" data-action="next" style="--x: 800; --y: 650" hidden>
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Continue</span>
+    </button>
+  </section>
+
+  <!-- After an online cup, the championship podium (podium.js): the game's
+       Screens/SplitScreen_Podium over the front end's podium, with the final standings on its
+       see-through panel at the right (anchored right and top) and Continue at the bottom right. -->
+  <section id="podium" class="screen podium" hidden>
+    <div class="podium__catch"></div>
+    <div class="podium__tags"></div>
+    <div class="podium__panel ui anchor-right anchor-top" style="--x: 570; --y: 20">
+      <span class="podium__panel-part podium__panel-part--left"></span>
+      <span class="podium__panel-part podium__panel-part--middle"></span>
+      <span class="podium__panel-part podium__panel-part--right"></span>
+    </div>
+    <p class="podium__heading large-font ui anchor-right anchor-top" style="--x: 820; --y: 60"></p>
+    <div class="podium__table ui anchor-right anchor-top" style="--x: 610; --y: 110"></div>
+    <button class="game-button podium__continue tex-medium ui anchor-right anchor-bottom" data-action="continue" style="--x: 810; --y: 650" hidden>
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Continue</span>
+    </button>
+  </section>
+
+  <!-- The race's pause menu (pause.js): the game's Screens/Pause, Audio and Controls above and
+       Resume, Restart and Quit Event below, over the frozen race. Online the race goes on:
+       Restart goes, Quit Event is Leave Match, and the footer says the car drives itself. -->
+  <section id="pause" class="screen pause" hidden>
+    <div class="screen-darken safe-fill"></div>
+    <p class="pause__heading ui" style="--x: 540; --y: 115"><span class="title-font">Game Paused</span></p>
+    <button class="game-button pause-button tex-square-a flip-image-xy ui anchor-left" data-action="audio" style="--x: 420; --y: 270; --ratio-x: .25">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_audio.png" alt="">
+      <span class="game-button__label outlined">Audio</span>
+    </button>
+    <button class="game-button pause-button tex-square-a flip-image-xy ui anchor-right" data-action="controls" style="--x: 660; --y: 270; --ratio-x: .25">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_controls.png" alt="">
+      <span class="game-button__label outlined">Controls</span>
+    </button>
+    <button class="game-button pause-button tex-square-a ui anchor-left" data-action="resume" style="--x: 300; --y: 490; --ratio-x: .5">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_pause_resume.png" alt="">
+      <span class="game-button__label outlined">Resume</span>
+    </button>
+    <button class="game-button pause-button tex-square-a flip-image-xy ui" data-action="restart" style="--x: 540; --y: 490">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_pause_restart.png" alt="">
+      <span class="game-button__label outlined">Restart</span>
+    </button>
+    <button class="game-button pause-button tex-square-a flip-image-x ui anchor-right" data-action="quit" style="--x: 780; --y: 490; --ratio-x: .5">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_pause_quit.png" alt="">
+      <span class="game-button__label outlined" data-part="quit-label">Quit Event</span>
+    </button>
+    <div class="footer" hidden><div class="footer-bar"></div><p class="footer-text medium-font">The race goes on without stopping: your car drives itself until you're back.</p></div>
+  </section>
+
+  <!-- Settings: the game's Screens/Settings without Privacy, which this remake doesn't have: the
+       other four spread evenly between Audio and Credits (which stay where the game has them), at
+       any screen width. -->
+  <section id="settings" class="screen settings" hidden>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+    <button class="game-button wide-button tex-large ui" data-action="more-games" style="--x: 540; --y: 200">
+      <span class="game-button__image"></span>
+      <span class="game-button__label outlined">More Games</span>
+    </button>
+    <img class="settings__car settings__car--bunny ui" style="--x: 540; --y: 200" src="assets/ui/car_bunny.png" alt="">
+    <img class="settings__car settings__car--roller ui" style="--x: 540; --y: 200" src="assets/ui/car_roller.png" alt="">
+
+    <nav class="settings__menu" aria-label="Settings">
+      <button class="game-button square-button tex-square-a ui anchor-left" data-action="audio" style="--x: 140; --y: 600; --ratio-x: .5">
+        <span class="game-button__image"></span>
+        <img class="game-button__icon" src="assets/ui/icon_audio.png" alt="">
+        <span class="game-button__label outlined">Audio</span>
+      </button>
+      <button class="game-button square-button tex-square-a ui anchor-left" data-action="controls" style="--x: 406.67; --y: 600; --ratio-x: .1667">
+        <span class="game-button__image"></span>
+        <img class="game-button__icon" src="assets/ui/icon_controls.png" alt="">
+        <span class="game-button__label outlined">Controls</span>
+      </button>
+      <button class="game-button square-button tex-square-a ui anchor-right" data-action="graphics" style="--x: 673.33; --y: 600; --ratio-x: .1667">
+        <span class="game-button__image"></span>
+        <img class="game-button__icon" src="assets/ui/icon_graphics.png" alt="">
+        <span class="game-button__label outlined">Graphics</span>
+      </button>
+      <button class="game-button square-button tex-square-a ui anchor-right" data-action="credits" style="--x: 940; --y: 600; --ratio-x: .5">
+        <span class="game-button__image"></span>
+        <img class="game-button__icon" src="assets/ui/icon_credits.png" alt="">
+        <span class="game-button__label outlined">Credits</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- Audio: the game's Screens/Audio. A slider sits at its frame's top-left corner; controls.js
+       adds the ten bars. -->
+  <section id="audio" class="screen audio" hidden>
+    <div class="screen-darken safe-fill"></div>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+    <div class="slider ui" data-volume="effects" style="--x: 290; --y: 180"
+         role="slider" tabindex="-1" aria-label="SFx Volume" aria-valuemin="0" aria-valuemax="10">
+      <span class="slider__frame"></span>
+      <span class="slider__label button-font">SFx Volume</span>
+      <span class="slider__bars"></span>
+    </div>
+    <div class="slider ui" data-volume="music" style="--x: 290; --y: 340"
+         role="slider" tabindex="-1" aria-label="Music Volume" aria-valuemin="0" aria-valuemax="10">
+      <span class="slider__frame"></span>
+      <span class="slider__label button-font">Music Volume</span>
+      <span class="slider__bars"></span>
+    </div>
+    <button class="game-button standard-button tex-medium ui" data-action="defaults" style="--x: 540; --y: 640">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Defaults</span>
+    </button>
+  </section>
+
+  <!-- Graphics: the game's Screens/Graphics. The GPU note and box are this remake's: the note
+       names the graphics card drawing the game; in the game's own window on a computer with two
+       graphics cards the box, which also says it, takes its place. -->
+  <section id="graphics" class="screen graphics" hidden>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+    <div class="slider ui" data-setting="displayScale" style="--x: 290; --y: 200"
+         role="slider" tabindex="-1" aria-label="Resolution" aria-valuemin="0" aria-valuemax="10">
+      <span class="slider__frame"></span>
+      <span class="slider__label button-font">Resolution</span>
+      <span class="slider__bars"></span>
+    </div>
+    <p class="side-note side-note--left small-font ui" style="--x: 280; --y: 240">Smoother<br>Framerate</p>
+    <p class="side-note small-font ui" style="--x: 800; --y: 240">Higher<br>Resolution</p>
+    <button class="game-button advanced-button tex-large flip-image-x ui" data-action="advanced" style="--x: 540; --y: 380">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Advanced Settings</span>
+    </button>
+    <button class="game-button safe-zone-button tex-large flip-image-y ui" data-action="safe-zone" style="--x: 540; --y: 500">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_safe_zone.png" alt="">
+      <span class="game-button__label button-font">Safe Zone</span>
+    </button>
+    <button class="game-button standard-button tex-medium ui" data-action="defaults" style="--x: 540; --y: 620">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Defaults</span>
+    </button>
+    <button class="game-button info-button ui anchor-left anchor-bottom" data-action="gpu-help" style="--x: 60; --y: 665" aria-label="How to change the GPU" hidden>
+      <span class="game-button__image"></span>
+    </button>
+    <p class="side-note small-font ui anchor-left anchor-bottom" data-part="gpu-note" style="--x: 115; --y: 665" hidden>GPU in use<br><span class="gpu-name"></span></p>
+    <div class="checkbox ui anchor-left anchor-bottom" data-setting="gpu" style="--x: 60; --y: 640" role="checkbox" tabindex="-1" hidden>
+      <span class="checkbox__frame"></span>
+      <span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">High Performance GPU<span class="checkbox__note small-font"></span></span>
+    </div>
+    <!-- The Windows app's GPU switch (graphics-screen.js addGpuChoice): Automatic or a card by name -->
+    <p class="switch-title hud-small-font ui anchor-left anchor-bottom" data-part="gpu-title" style="--x: 190; --y: 560" hidden>GPU</p>
+    <div class="switch ui anchor-left anchor-bottom" data-setting="gpuChoice" style="--x: 190; --y: 615" tabindex="-1" hidden>
+      <span class="switch__frame"></span>
+      <button class="switch__arrow switch__arrow--left" aria-label="Previous GPU"><span class="switch__arrow-image"></span></button>
+      <button class="switch__arrow switch__arrow--right" aria-label="Next GPU"><span class="switch__arrow-image"></span></button>
+      <span class="switch__value hud-small-font"></span>
+    </div>
+    <p class="side-note small-font ui anchor-left anchor-bottom" data-part="gpu-now" style="--x: 45; --y: 675" hidden>Now: <span class="gpu-name"></span></p>
+  </section>
+
+  <!-- Advanced Settings: the game's Screens/Graphics_Advanced. A check box sits at its frame's
+       centre, a switch at its frame's centre, Shadow Detail at its frame's top-left corner. -->
+  <section id="graphics-advanced" class="screen graphics-advanced" hidden>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+    <div class="checkbox ui" data-part="lensWater" style="--x: 150; --y: 120" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">Lens Splash FX</span>
+    </div>
+    <div class="checkbox ui" data-part="radialBlur" style="--x: 150; --y: 200" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">Boost Blur FX</span>
+    </div>
+    <div class="checkbox ui" data-part="colorCorrection" style="--x: 150; --y: 280" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">Color Correction</span>
+    </div>
+    <div class="checkbox ui" data-part="reflection" style="--x: 150; --y: 360" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">Water Reflection</span>
+    </div>
+    <div class="checkbox ui" data-part="normalMap" style="--x: 150; --y: 440" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">Water Normal Map</span>
+    </div>
+    <div class="checkbox ui" data-part="waterMesh" style="--x: 150; --y: 520" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">Hi-Res Water Mesh</span>
+    </div>
+    <div class="checkbox ui" data-part="vsync" style="--x: 150; --y: 600" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">V-Sync 60 Hz</span>
+    </div>
+    <div class="checkbox ui" data-part="models" style="--x: 580; --y: 120" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">Hi-Res Models</span>
+    </div>
+    <div class="checkbox ui" data-part="textures" style="--x: 580; --y: 200" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label hud-small-font">Hi-Res Textures</span>
+    </div>
+    <p class="switch-title hud-small-font ui" style="--x: 740; --y: 280">Scene Complexity</p>
+    <div class="switch ui" data-part="scene" style="--x: 740; --y: 335" tabindex="-1">
+      <span class="switch__frame"></span>
+      <button class="switch__arrow switch__arrow--left" aria-label="Lower"><span class="switch__arrow-image"></span></button>
+      <button class="switch__arrow switch__arrow--right" aria-label="Higher"><span class="switch__arrow-image"></span></button>
+      <span class="switch__value hud-small-font"></span>
+    </div>
+    <p class="switch-title hud-small-font ui" style="--x: 740; --y: 410">Shader Complexity</p>
+    <div class="switch ui" data-part="shader" style="--x: 740; --y: 465" tabindex="-1">
+      <span class="switch__frame"></span>
+      <button class="switch__arrow switch__arrow--left" aria-label="Lower"><span class="switch__arrow-image"></span></button>
+      <button class="switch__arrow switch__arrow--right" aria-label="Higher"><span class="switch__arrow-image"></span></button>
+      <span class="switch__value hud-small-font"></span>
+    </div>
+    <div class="slider slider--small ui" data-part="shadow" style="--x: 570; --y: 560"
+         role="slider" tabindex="-1" aria-label="Shadow Detail" aria-valuemin="0" aria-valuemax="10">
+      <span class="slider__frame"></span>
+      <span class="slider__label hud-small-font">Shadow Detail</span>
+      <span class="slider__bars"></span>
+    </div>
+    <button class="game-button standard-button tex-medium ui" data-part="defaults" style="--x: 520; --y: 680">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">Defaults</span>
+    </button>
+  </section>
+
+  <!-- Safe Zone: the game's Screens/SafeZone. The shade and the orange corner marks fill the
+       menus' area, which the bars shrink towards the middle of the screen. -->
+  <section id="safe-zone" class="screen safe-zone" hidden>
+    <div class="safe-fill safe-zone__shade">
+      <i class="safe-zone__mark safe-zone__mark--top safe-zone__mark--left safe-zone__mark--across"></i>
+      <i class="safe-zone__mark safe-zone__mark--top safe-zone__mark--left safe-zone__mark--down"></i>
+      <i class="safe-zone__mark safe-zone__mark--top safe-zone__mark--right safe-zone__mark--across"></i>
+      <i class="safe-zone__mark safe-zone__mark--top safe-zone__mark--right safe-zone__mark--down"></i>
+      <i class="safe-zone__mark safe-zone__mark--bottom safe-zone__mark--left safe-zone__mark--across"></i>
+      <i class="safe-zone__mark safe-zone__mark--bottom safe-zone__mark--left safe-zone__mark--down"></i>
+      <i class="safe-zone__mark safe-zone__mark--bottom safe-zone__mark--right safe-zone__mark--across"></i>
+      <i class="safe-zone__mark safe-zone__mark--bottom safe-zone__mark--right safe-zone__mark--down"></i>
+    </div>
+    <p class="safe-zone__text medium-font ui" style="--x: 540; --y: 240">Adjust the slider left/right until you can just barely see the orange bars at the corners of your screen.</p>
+    <div class="slider ui" style="--x: 290; --y: 350" role="slider" tabindex="-1" aria-label="Safe Zone" aria-valuemin="0" aria-valuemax="10">
+      <span class="slider__frame"></span>
+      <span class="slider__bars"></span>
+    </div>
+    <p class="safe-zone__accept medium-font ui" style="--x: 540; --y: 510">When you're ready to continue,
+      <span data-device="gamepad">press <span class="pad-glyph pad-glyph--a">A</span>.</span><span data-device="keyboard">press Enter.</span><span data-device="pointer">click here.</span></p>
+  </section>
+
+  <!-- Controls: the game's Screens/Controls: View Gamepad and View Keyboard, at the game's x
+       positions, mid-screen. On a touch screen (controls-screen.js) its touch and tilt part too:
+       the method switch, the tablet with what the method does (Elements_Tilt / _TouchA / _TouchB),
+       Camera Tilt and Steering Sensitivity, and the two buttons at the bottom (y 660) as in the game. -->
+  <section id="controls" class="screen controls" hidden>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+    <div class="controls-touch" hidden>
+      <div class="switch ui" data-part="touchMethod" style="--x: 540; --y: 85" tabindex="-1">
+        <span class="switch__frame"></span>
+        <button class="switch__arrow switch__arrow--left" aria-label="Previous"><span class="switch__arrow-image"></span></button>
+        <button class="switch__arrow switch__arrow--right" aria-label="Next"><span class="switch__arrow-image"></span></button>
+        <span class="switch__value button-font"></span>
+      </div>
+      <div class="controls-tablet" data-method="tilt">
+        <img class="controls-tablet__image ui" src="assets/ui/tablet.png" alt="" style="--x: 340; --y: 117">
+        <div class="controls-tablet__hints" data-for="tilt">
+          <img class="controls-tablet__art is-flipped ui" src="assets/ui/hud/brake.png" alt="" style="--x: 420; --y: 310; --w: 80; --h: 40">
+          <img class="controls-tablet__art ui" src="assets/ui/hud/brake.png" alt="" style="--x: 660; --y: 310; --w: 80; --h: 40">
+          <p class="controls-tablet__label controls-tablet__label--right button-below-font ui" style="--x: 360; --y: 310">Brake</p>
+          <p class="controls-tablet__label button-below-font ui" style="--x: 720; --y: 310">Brake</p>
+          <p class="controls-tablet__text button-below-font ui" style="--x: 540; --y: 230; --w: 280">Tilt device<br>to Steer</p>
+        </div>
+        <div class="controls-tablet__hints" data-for="touchA">
+          <img class="controls-tablet__art controls-tablet__art--faint is-flipped ui" src="assets/ui/arrow.png" alt="" style="--x: 410; --y: 220; --w: 100; --h: 100">
+          <img class="controls-tablet__art controls-tablet__art--faint ui" src="assets/ui/arrow.png" alt="" style="--x: 670; --y: 220; --w: 100; --h: 100">
+          <img class="controls-tablet__art is-flipped ui" src="assets/ui/hud/brake.png" alt="" style="--x: 420; --y: 310; --w: 80; --h: 40">
+          <img class="controls-tablet__art ui" src="assets/ui/hud/brake.png" alt="" style="--x: 660; --y: 310; --w: 80; --h: 40">
+          <p class="controls-tablet__label controls-tablet__label--right button-below-font ui" style="--x: 360; --y: 310">Brake</p>
+          <p class="controls-tablet__label button-below-font ui" style="--x: 720; --y: 310">Brake</p>
+          <p class="controls-tablet__text button-below-font ui" style="--x: 540; --y: 230; --w: 260">Touch sides of screen to Steer</p>
+        </div>
+        <div class="controls-tablet__hints" data-for="touchB">
+          <img class="controls-tablet__art ui" src="assets/ui/hud/brake.png" alt="" style="--x: 660; --y: 310; --w: 80; --h: 40">
+          <p class="controls-tablet__label button-below-font ui" style="--x: 720; --y: 310">Brake</p>
+          <img class="controls-tablet__art ui" src="assets/ui/hud/arrow_l.png" alt="" style="--x: 400; --y: 310; --w: 50; --h: 50">
+          <img class="controls-tablet__art ui" src="assets/ui/hud/arrow_r.png" alt="" style="--x: 460; --y: 310; --w: 50; --h: 50">
+          <p class="controls-tablet__label controls-tablet__label--right button-below-font ui" style="--x: 360; --y: 310">Steer Left/Right</p>
+        </div>
+      </div>
+      <div class="checkbox checkbox--large ui" data-part="cameraTilt" style="--x: 450; --y: 370" role="checkbox" tabindex="-1">
+        <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+        <span class="checkbox__label button-font">Camera Tilt</span>
+      </div>
+      <div class="slider controls-sensitivity ui" data-part="sensitivity" style="--x: 330; --y: 510"
+           role="slider" tabindex="-1" aria-label="Steering Sensitivity" aria-valuemin="0" aria-valuemax="10">
+        <span class="slider__frame"></span>
+        <span class="slider__label button-font">Steering Sensitivity</span>
+        <span class="slider__bars"></span>
+      </div>
+    </div>
+    <button class="game-button controls-button tex-large flip-image-x ui" data-action="gamepad" style="--x: 300; --y: 360">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">View Gamepad</span>
+    </button>
+    <button class="game-button controls-button tex-large ui" data-action="keyboard" style="--x: 780; --y: 360">
+      <span class="game-button__image"></span>
+      <span class="game-button__label button-font">View Keyboard</span>
+    </button>
+  </section>
+
+  <!-- Gamepad controls: the game's Screens/Controls_Gamepad. Each label pair sits on the end of
+       one of the drawing's lines: the button's name above it, what it does below. -->
+  <section id="controls-gamepad" class="screen controls-help" hidden>
+    <div class="screen-darken safe-fill"></div>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+    <div class="controls-help__fades">
+      <p class="controls-help__body medium-font ui" style="--x: 540; --y: 140">Beach Buggy Racing automatically switches to Gamepad mode when it detects input from HID-compatible gamepad controls.</p>
+      <img class="controls-help__pad ui" style="--x: 540; --y: 420" src="assets/ui/controller.png" alt="A gamepad">
+      <p class="pad-label pad-label--right ui" style="--x: 305; --y: 280"><span class="small-font">L-Trigger</span><span class="medium-font">Brake</span></p>
+      <p class="pad-label pad-label--right ui" style="--x: 305; --y: 430"><span class="small-font">Directional Buttons /<br>Left Stick</span><span class="medium-font">Steer</span></p>
+      <p class="pad-label pad-label--center ui" style="--x: 585; --y: 240"><span class="small-font">Start/Back</span><span class="medium-font">Pause</span></p>
+      <p class="pad-label ui" style="--x: 780; --y: 280"><span class="small-font">R-Trigger</span><span class="medium-font" data-part="throttle">Accelerate</span><span class="medium-font" data-part="throttle-off" hidden>(Not Used)</span></p>
+      <p class="pad-label ui" style="--x: 780; --y: 196"><span class="small-font">RB Button</span><span class="medium-font">Spiked Tires</span></p>
+      <p class="pad-label ui" style="--x: 780; --y: 375"><span class="small-font">Y Button</span><span class="medium-font">Character Ability</span></p>
+      <p class="pad-label ui" style="--x: 780; --y: 472"><span class="small-font">A Button</span><span class="medium-font">Powerup</span></p>
+    </div>
+    <div class="checkbox checkbox--large ui" data-part="cameraTilt" style="--x: 200; --y: 560; --text-w: 300" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label button-font">Camera Tilt</span>
+    </div>
+    <div class="checkbox checkbox--large ui" data-part="autoAccelerate" style="--x: 650; --y: 560" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label button-font">Auto-Accelerate</span>
+    </div>
+  </section>
+
+  <!-- Keyboard controls: the game's Screens/Controls_Keyboard: each key, then what it does. -->
+  <section id="controls-keyboard" class="screen controls-help" hidden>
+    <div class="screen-darken safe-fill"></div>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+    <div class="controls-help__fades">
+      <p class="controls-help__body medium-font ui" style="--x: 540; --y: 140">Beach Buggy Racing automatically switches to Keyboard mode when it detects input from the Keyboard.</p>
+      <p class="key-row ui" style="--x: 520; --y: 250"><span class="small-font">LEFT and RIGHT Arrows</span><span class="medium-font">Steer</span></p>
+      <p class="key-row ui" style="--x: 520; --y: 300"><span class="small-font">UP Arrow</span><span class="medium-font" data-part="throttle">Accelerate</span><span class="medium-font" data-part="throttle-off" hidden>(Not Used)</span></p>
+      <p class="key-row ui" style="--x: 520; --y: 350"><span class="small-font">DOWN Arrow</span><span class="medium-font">Brake</span></p>
+      <p class="key-row ui" style="--x: 520; --y: 400"><span class="small-font">SPACE or Z</span><span class="medium-font">Powerup</span></p>
+      <p class="key-row ui" style="--x: 520; --y: 450"><span class="small-font">A</span><span class="medium-font">Character Ability</span></p>
+      <p class="key-row ui" style="--x: 520; --y: 500"><span class="small-font">ESC</span><span class="medium-font">Pause</span></p>
+    </div>
+    <div class="checkbox checkbox--large ui" data-part="autoAccelerate" style="--x: 420; --y: 580" role="checkbox" tabindex="-1">
+      <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+      <span class="checkbox__label button-font">Auto-Accelerate</span>
+    </div>
+  </section>
+
+  <!-- Credits: the game's Screens/Credits, with this remake's credits in the game's credit fonts
+       (CreditsNameTitle, CreditsHeader), still in the middle of the screen. credits.js adds the
+       fireworks' launch areas. -->
+  <section id="credits" class="screen credits" hidden>
+    <div class="credits__areas"></div>
+    <div class="credits__page" role="document" aria-label="Credits">
+      <img class="credits__image" src="assets/ui/title_credit.webp" alt="Someless Tricks" style="--w: 600; --h: 321">
+      <div class="credits__space" style="--h: 20"></div>
+      <p class="credits-name-title">Remake by</p>
+      <p class="credits-header">Someless Tricks</p>
+    </div>
+    <button class="game-button back-button tex-small ui anchor-left anchor-top" data-action="back" style="--x: 60; --y: 50">
+      <span class="game-button__image"></span>
+      <img class="game-button__icon" src="assets/ui/icon_arrow.png" alt="">
+      <span class="game-button__label outlined">Back</span>
+    </button>
+  </section>
+
+  <!-- Message box in the game's style (its MessageBox_SimpleA): heading, message and OK.
+       For now it stands in for the menu entries that don't exist yet. -->
+  <div id="message-box" class="message-box" hidden>
+    <div class="message-box__blur"></div>
+    <div class="message-box__window" role="dialog" aria-modal="true" aria-labelledby="message-box-heading">
+      <span class="message-box__back message-box__back--left"></span>
+      <span class="message-box__back message-box__back--middle"></span>
+      <span class="message-box__back message-box__back--right"></span>
+      <h2 id="message-box-heading" class="message-box__heading"></h2>
+      <p class="message-box__body"></p>
+    </div>
+    <button class="message-box__button">OK</button>
+  </div>
+
+  <!-- A question in the message box (online/confirm-box.js): No and Yes instead of OK -->
+  <div id="confirm-box" class="message-box confirm-box" hidden>
+    <div class="message-box__blur"></div>
+    <div class="message-box__window" role="alertdialog" aria-modal="true" aria-labelledby="confirm-box-heading">
+      <span class="message-box__back message-box__back--left"></span>
+      <span class="message-box__back message-box__back--middle"></span>
+      <span class="message-box__back message-box__back--right"></span>
+      <h2 id="confirm-box-heading" class="message-box__heading"></h2>
+      <p class="message-box__body"></p>
+    </div>
+    <button class="message-box__button confirm-box__no" data-answer="no">No</button>
+    <button class="message-box__button confirm-box__yes" data-answer="yes">Yes</button>
+  </div>
+
+  <!-- A room's name and Public (online/room-box.js): Create Room, and the lobby's Room Settings -->
+  <div id="room-box" class="message-box confirm-box room-box" hidden>
+    <div class="message-box__blur"></div>
+    <div class="message-box__window" role="dialog" aria-modal="true" aria-labelledby="room-box-heading">
+      <span class="message-box__back message-box__back--left"></span>
+      <span class="message-box__back message-box__back--middle"></span>
+      <span class="message-box__back message-box__back--right"></span>
+      <h2 id="room-box-heading" class="message-box__heading"></h2>
+      <p class="room-box__label button-font">Room Name</p>
+      <div class="text-field room-box__name" data-part="room-name" tabindex="-1">
+        <span class="text-field__frame"></span>
+        <input class="text-field__input button-font" type="text" autocomplete="off" spellcheck="false" aria-label="Room name">
+      </div>
+      <div class="checkbox room-box__public" data-part="public" role="checkbox" tabindex="-1">
+        <span class="checkbox__frame"></span><span class="checkbox__check"></span>
+        <span class="checkbox__label hud-small-font">Public<span class="checkbox__note small-font"></span></span>
+      </div>
+    </div>
+    <button class="message-box__button confirm-box__no" data-answer="no">Cancel</button>
+    <button class="message-box__button confirm-box__yes" data-answer="yes">Create</button>
+  </div>
+
+  <!-- The on-screen keyboard a gamepad types names and codes with (online/keyboard.js fills it) -->
+  <div id="osk" class="osk" hidden></div>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+  <p id="net-reconnecting" class="net-reconnecting" role="status" hidden>Reconnecting...</p>
+  <p id="download-status" class="download-status" role="status" hidden></p>
+
+  <script src="node_modules/howler/dist/howler.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

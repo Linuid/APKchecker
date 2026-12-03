@@ -1,0 +1,339 @@
+{
+  "source": "VuProjectAsset/Screens/Background (FrontEndCameraTitle)",
+  "camera": {
+    "position": [
+      -30.6952,
+      4.5,
+      46.7365
+    ],
+    "target": [
+      -31.389,
+      9.7262,
+      -2.9847
+    ],
+    "up": [
+      -0.0073,
+      0.9945,
+      0.1046
+    ]
+  },
+  "cameras": {
+    "title": {
+      "position": [
+        -30.6952,
+        4.5,
+        46.7365
+      ],
+      "target": [
+        -31.389,
+        9.7262,
+        -2.9847
+      ],
+      "up": [
+        -0.0073,
+        0.9945,
+        0.1046
+      ]
+    },
+    "main": {
+      "position": [
+        -20.3131,
+        3.6507,
+        47.3386
+      ],
+      "target": [
+        24.8399,
+        -4.171,
+        27.3381
+      ],
+      "up": [
+        0.143,
+        0.9877,
+        -0.0634
+      ]
+    },
+    "credits": {
+      "position": [
+        -30.7415,
+        4.3728,
+        43.0953
+      ],
+      "target": [
+        -31.3741,
+        51.3557,
+        26.0011
+      ],
+      "up": [
+        0.0093,
+        0.342,
+        0.9397
+      ]
+    },
+    "quickRace": {
+      "position": [
+        -30.7415,
+        4.3728,
+        43.0953
+      ],
+      "target": [
+        -31.3741,
+        51.3557,
+        26.0011
+      ],
+      "up": [
+        0.0093,
+        0.342,
+        0.9397
+      ]
+    }
+  },
+  "lights": {
+    "ambient": [
+      0.5098,
+      0.5098,
+      0.5098
+    ],
+    "sunFront": [
+      0.7765,
+      0.749,
+      0.7059
+    ],
+    "sunBack": [
+      0.3059,
+      0.3922,
+      0.5804
+    ],
+    "sunSpecular": [
+      0.498,
+      0.498,
+      0.498
+    ],
+    "sunDirection": [
+      0.4049,
+      -0.7935,
+      0.4543
+    ],
+    "water": [
+      0.0235,
+      0.3843,
+      0.5412,
+      0.753
+    ],
+    "fog": [
+      0.0471,
+      0.2745,
+      0.3765
+    ],
+    "tint": [
+      0.9137,
+      0.9686,
+      1.0
+    ]
+  },
+  "water": {
+    "space": "Vu: X right, Y forward, Z up (metres, degrees from +X)",
+    "ambient": [
+      0.0824,
+      0.1843,
+      0.2275,
+      0.7529
+    ],
+    "diffuse": [
+      0.0235,
+      0.3843,
+      0.5412,
+      0.7529
+    ],
+    "foamAmbient": [
+      0.502,
+      0.502,
+      0.502
+    ],
+    "foamDiffuse": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "foamTextureSize": 30.0,
+    "fresnel": "water/fresnel.png",
+    "foam": "water/foam.png",
+    "reflectionCube": [
+      "water/Shore_cube_0.png",
+      "water/Shore_cube_1.png",
+      "water/Shore_cube_2.png",
+      "water/Shore_cube_3.png",
+      "water/Shore_cube_4.png",
+      "water/Shore_cube_5.png"
+    ],
+    "ripples": {
+      "heightFactor": 2.0,
+      "directionalPower": 2.0
+    },
+    "surfaces": [
+      {
+        "center": [
+          -322.6512,
+          -160.1511,
+          0.0
+        ],
+        "size": [
+          1024.0,
+          1024.0
+        ],
+        "angle": 0.0,
+        "map": "water/UI_WS01.png",
+        "mapSize": [
+          513,
+          513
+        ]
+      },
+      {
+        "center": [
+          -160.0,
+          544.0,
+          0.0
+        ],
+        "size": [
+          512.0,
+          512.0
+        ],
+        "angle": 0.0,
+        "map": "water/UI_WS02.png",
+        "mapSize": [
+          513,
+          513
+        ]
+      }
+    ],
+    "waves": [
+      {
+        "center": [
+          -31.5353,
+          -18.1467
+        ],
+        "size": [
+          158.4072,
+          154.3983
+        ],
+        "angle": 0.0,
+        "windSpeed": 10,
+        "direction": 80,
+        "directionalPower": 6,
+        "heightMultiplier": 0.02,
+        "decay": [
+          0.5,
+          0.6
+        ],
+        "suppression": 0.2,
+        "gravity": 9.8
+      },
+      {
+        "center": [
+          -28.0395,
+          138.2587
+        ],
+        "size": [
+          122.0359,
+          154.3983
+        ],
+        "angle": 0.0,
+        "windSpeed": 10,
+        "direction": 80,
+        "directionalPower": 2.0,
+        "heightMultiplier": 0.02,
+        "decay": [
+          0.5,
+          0.6
+        ],
+        "suppression": 0,
+        "gravity": 9.8
+      },
+      {
+        "center": [
+          -44.2095,
+          616.1403
+        ],
+        "size": [
+          159.7311,
+          198.1429
+        ],
+        "angle": -40.0,
+        "windSpeed": 10.0,
+        "direction": 90,
+        "directionalPower": 8,
+        "heightMultiplier": 0.05,
+        "decay": [
+          0.5,
+          0.25
+        ],
+        "suppression": 0.2,
+        "gravity": 9.8
+      },
+      {
+        "center": [
+          -501.0608,
+          19.8111
+        ],
+        "size": [
+          238.3245,
+          154.3983
+        ],
+        "angle": 0.0,
+        "windSpeed": 6,
+        "direction": 0.0,
+        "directionalPower": 6,
+        "heightMultiplier": 0.07,
+        "decay": [
+          0.5,
+          0.6
+        ],
+        "suppression": 0.2,
+        "gravity": 9.8
+      }
+    ]
+  },
+  "scrollingMaterials": {
+    "Natural_Waterfall_wide": [
+      0.0,
+      -1.0
+    ]
+  },
+  "rigs": [
+    "seagull.glb"
+  ],
+  "posters": [
+    {
+      "name": "Poster01",
+      "template": "UI/Poster_Tips",
+      "texture": [
+        280,
+        320
+      ],
+      "position": [
+        -16.6839,
+        3.5353,
+        46.8217
+      ],
+      "rotation": [
+        -0.096123,
+        -0.539561,
+        -0.094464,
+        0.83109
+      ],
+      "halfSize": [
+        0.88,
+        1.0
+      ]
+    }
+  ],
+  "textureSwaps": [
+    {
+      "image": "Ads_Portrait_3x4_Macro",
+      "choices": [
+        "ads/Portrait_3x4_Someless_Online.webp",
+        "ads/Portrait_3x4_Someless_SunsetSummit.webp",
+        "ads/Portrait_3x4_Someless_Crew.webp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+ "source": "VuProjectAsset/Screens/SplitScreen_Podium, VuProjectAsset/Screens/Background (FrontEndCameraPodium, Zone04_Podium), DriverDB, ConstantDB",
+ "camera": {
+  "position": [
+   436.516,
+   3.0262,
+   25.1031
+  ],
+  "target": [
+   477.844,
+   7.0353,
+   52.9579
+  ],
+  "up": [
+   -0.0697,
+   0.9968,
+   -0.04
+  ]
+ },
+ "scrollingMaterials": {
+  "Natural_Waterfall_wide": [
+   0.0,
+   -1.0
+  ]
+ },
+ "rigs": [
+  "seagull.glb"
+ ],
+ "cars": [
+  {
+   "place": 1,
+   "position": [
+    440.044,
+    0.96,
+    32.4274
+   ],
+   "quaternion": [
+    -0.028007,
+    -0.995509,
+    -0.032619,
+    0.08434
+   ]
+  },
+  {
+   "place": 2,
+   "position": [
+    443.65,
+    0.5533,
+    34.2285
+   ],
+   "quaternion": [
+    0.05389,
+    0.996816,
+    0.037232,
+    0.045461
+   ]
+  },
+  {
+   "place": 3,
+   "position": [
+    440.912,
+    1.0665,
+    40.8528
+   ],
+   "quaternion": [
+    -0.074221,
+    -0.90355,
+    0.005982,
+    0.421963
+   ]
+  }
+ ],
+ "drivers": [
+  {
+   "place": 1,
+   "position": [
+    440.581,
+    2.6471,
+    26.1702
+   ],
+   "quaternion": [
+    0.0,
+    -0.730408,
+    0.0,
+    0.683011
+   ],
+   "plays": [
+    {
+     "clip": "Podium_First",
+     "loop": true,
+     "timeFactor": 1.0,
+     "blend": 0.0,
+     "start": 0.0
+    }
+   ],
+   "again": false
+  },
+  {
+   "place": 2,
+   "position": [
+    441.286,
+    1.9059,
+    24.9668
+   ],
+   "quaternion": [
+    0.0,
+    -0.796437,
+    0.0,
+    0.604722
+   ],
+   "plays": [
+    {
+     "clip": "Podium_Second",
+     "loop": false,
+     "timeFactor": 1.0,
+     "blend": 0.0,
+     "start": 0.0,
+     "weight": 15.0
+    },
+    {
+     "clip": "Podium_Second_02",
+     "loop": false,
+     "timeFactor": 1.0,
+     "blend": 0.0,
+     "start": 0.0,
+     "weight": 1.0
+    }
+   ],
+   "again": true
+  },
+  {
+   "place": 3,
+   "position": [
+    440.58,
+    1.4529,
+    27.5927
+   ],
+   "quaternion": [
+    0.0,
+    -0.863912,
+    0.0,
+    0.503643
+   ],
+   "plays": [
+    {
+     "clip": "Standing_IdleSimple",
+     "loop": true,
+     "timeFactor": 1.0,
+     "blend": 0.0,
+     "start": 0.0
+    }
+   ],
+   "again": false
+  },
+  {
+   "place": 4,
+   "position": [
+    442.197,
+    0.978,
+    29.7704
+   ],
+   "quaternion": [
+    0.0,
+    -0.137667,
+    0.0,
+    0.990479
+   ],
+   "plays": [
+    {
+     "clip": "Podium_Last",
+     "loop": true,
+     "timeFactor": 1.0,
+     "blend": 0.0,
+     "start": 0.0
+    }
+   ],
+   "again": false
+  }
+ ],
+ "clips": {
+  "file": "podium/clips.glb",
+  "names": [
+   "Podium_First",
+   "Podium_Last",
+   "Podium_Second",
+   "Podium_Second_02",
+   "Standing_IdleSimple"
+  ]
+ },
+ "driverZOffset": {
+  "Roller": 0.12
+ },
+ "shadows": {
+  "driver": {
+   "texture": "podium/shadow_circle.png",
+   "alpha": 0.6,
+   "radius": 0.4
+  },
+  "car": {
+   "texture": "podium/shadow_square.png",
+   "alpha": 0.6,
+   "boxScale": 1.5
+  }
+ },
+ "fireworks": {
+  "shots": [
+   {
+    "time": 0.0,
+    "effect": "LargeA",
+    "position": [
+     -502.076,
+     -5.8359,
+     55.6687
+    ]
+   },
+   {
+    "time": 1.0,
+    "effect": "LargeB",
+    "position": [
+     -540.561,
+     35.434,
+     30.6334
+    ]
+   },
+   {
+    "time": 2.0,
+    "effect": "MedA",
+    "position": [
+     -562.707,
+     59.1828,
+     55.6687
+    ]
+   }
+  ],
+  "again": {
+   "after": 6.0,
+   "delay": [
+    2.0,
+    2.0
+   ]
+  },
+  "continueAt": 2.0
+ },
+ "torches": [
+  {
+   "fire": [
+    -442.76,
+    30.3703,
+    3.3416
+   ],
+   "corona": [
+    -442.65,
+    30.3459,
+    3.3873
+   ],
+   "glow": {
+    "texture": "podium/corona.png",
+    "size": 8.0,
+    "color": [
+     112,
+     96,
+     17,
+     255
+    ],
+    "drawDistance": 90.0,
+    "fadeDistance": 40.0,
+    "rotation": 90.0
+   },
+   "effect": "Fire/XXSmall"
+  },
+  {
+   "fire": [
+    -444.155,
+    23.6697,
+    2.7502
+   ],
+   "corona": [
+    -444.047,
+    23.5455,
+    3.2507
+   ],
+   "glow": {
+    "texture": "podium/corona.png",
+    "size": 7.0,
+    "color": [
+     112,
+     96,
+     17,
+     255
+    ],
+    "drawDistance": 90.0,
+    "fadeDistance": 40.0,
+    "rotation": 0.0
+   },
+   "effect": "Fire/XXSmall"
+  }
+ ],
+ "effects": {
+  "Fire/XXSmall": {
+   "Properties": null,
+   "ChildNodes": {
+    "Flame": {
+     "Properties": {
+      "Tile Texture Asset": "Pfx/Fire_Flame",
+      "Tile Scroll Speed V": 0.3,
+      "Texture Asset": "Pfx/Fire_m",
+      "Near Fade Max": 2,
+      "Near Fade Min": 1,
+      "Tile Scale": 0.2
+     },
+     "ChildNodes": {
+      "Tick Linear Acceleration1": {
+       "Properties": {
+        "Start Delay": 0.2,
+        "Accel Z": 10
+       },
+       "Type": "VuPfxTickLinearAcceleration",
+       "BaseType": "process"
+      },
+      "Tick Alpha InOut1": {
+       "Properties": {
+        "Fade Out Start Time": 1.5,
+        "Fade In Duration": 0.8,
+        "Fade Out Rate": -2
+       },
+       "Type": "VuPfxTickAlphaInOut",
+       "BaseType": "process"
+      },
+      "Tick Scale1": {
+       "Properties": {
+        "Start Delay": 0.25,
+        "Rate": -200
+       },
+       "Type": "VuPfxTickScale",
+       "BaseType": "process"
+      },
+      "Emit Fountain1": {
+       "Properties": {
+        "Min Scale": 0.5,
+        "Max Scale": 0.1,
+        "Spawn Per Second": 15,
+        "Min Tile Offset U": -1,
+        "Min Tile Offset V": -1,
+        "Max World Scale Z": 1.5,
+        "Max Lifespan": 3,
+        "Min Lifespan": 3,
+        "Max Directional Stretch": 0.2,
+        "Min Linear Velocity": {
+         "Y": 0,
+         "X": 0,
+         "Z": 1.1
+        },
+        "Min Position": {
+         "Y": 0,
+         "X": 0,
+         "Z": 0.5
+        },
+        "Min Directional Stretch": 0.1,
+        "Max Linear Velocity": {
+         "Y": 0,
+         "X": 0,
+         "Z": 1.6
+        },
+        "Min Color": {
+         "G": 161,
+         "A": 0,
+         "B": 39,
+         "R": 236
+        },
+        "Spawn Distance": 200,
+        "Max Tile Offset V": 1,
+        "Max Tile Offset U": 1,
+        "Max Color": {
+         "G": 111,
+         "A": 0,
+         "B": 15,
+         "R": 255
+        },
+        "Max Position": {
+         "Y": 0,
+         "X": 0,
+         "Z": 0.5
+        }
+       },
+       "Type": "VuPfxEmitQuadFountain",
+       "BaseType": "process"
+      }
+     },
+     "Type": "VuPfxQuadPattern",
+     "BaseType": "pattern"
+    },
+    "Embers2": {
+     "Properties": {
+      "Texture Asset": "Pfx/Flare"
+     },
+     "ChildNodes": {
+      "Tick Linear Acceleration4": {
+       "Properties": {
+        "Start Delay": 0.5,
+        "Accel Z": -5
+       },
+       "Type": "VuPfxTickLinearAcceleration",
+       "BaseType": "process"
+      },
+      "Tick Dampen Velocity1": {
+       "Properties": {
+        "Start Delay": 0.15,
+        "Amount": 5
+       },
+       "Type": "VuPfxTickDampenVelocity",
+       "BaseType": "process"
+      },
+      "Emit Fountain1": {
+       "Properties": {
+        "Min Rotation": -20,
+        "Min Scale": 0.05,
+        "Max Rotation": 60,
+        "Max Scale": 0.1,
+        "Spawn Per Second": 2,
+        "Min Lifespan": 0.5,
+        "Max Directional Stretch": 0.3,
+        "Min Linear Velocity": {
+         "Y": -2,
+         "X": -2,
+         "Z": 1
+        },
+        "Min Directional Stretch": 0.1,
+        "Min Angular Velocity": 1,
+        "Max Linear Velocity": {
+         "Y": 2,
+         "X": 2,
+         "Z": 2
+        },
+        "Max Angular Velocity": 50,
+        "Min Color": {
+         "G": 52,
+         "A": 255,
+         "B": 12,
+         "R": 255
+        },
+        "Spawn Distance": 50,
+        "Max Color": {
+         "G": 251,
+         "A": 255,
+         "B": 106,
+         "R": 255
+        },
+        "Max Position": {
+         "Y": 0,
+         "X": 0,
+         "Z": 1
+        }
+       },
+       "Type": "VuPfxEmitQuadFountain",
+       "BaseType": "process"
+      }
+     },
+     "Type": "VuPfxQuadPattern",
+     "BaseType": "pattern"
+    }
+   },
+   "Type": "VuPfxSystem",
+   "BaseType": "system"
+  }
+ },
+ "effectTextures": {
+  "Pfx/Fire_Flame": "pfx/textures/Pfx/Fire_Flame.png",
+  "Pfx/Fire_m": "pfx/textures/Pfx/Fire_m.png",
+  "Pfx/Flare": "pfx/textures/Pfx/Flare.png"
+ },
+ "ui": {
+  "panel": [
+   {
+    "name": "MainL",
+    "at": [
+     570.0,
+     20.0
+    ],
+    "rect": [
+     0.0,
+     0.0,
+     100.0,
+     480.0
+    ],
+    "src": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "flipX": false,
+    "alpha": 0.6667
+   },
+   {
+    "name": "MainM",
+    "at": [
+     670.0,
+     20.0
+    ],
+    "rect": [
+     0.0,
+     0.0,
+     280.0,
+     480.0
+    ],
+    "src": [
+     0.7,
+     0.0,
+     0.1,
+     1.0
+    ],
+    "flipX": false,
+    "alpha": 0.6667
+   },
+   {
+    "name": "MainR",
+    "at": [
+     950.0,
+     20.0
+    ],
+    "rect": [
+     0.0,
+     0.0,
+     100.0,
+     480.0
+    ],
+    "src": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "flipX": true,
+    "alpha": 0.6667
+   }
+  ],
+  "anchor": [
+   "right",
+   "top"
+  ],
+  "continue": {
+   "at": [
+    810.0,
+    650.0
+   ],
+   "rect": [
+    -150.0,
+    -45.0,
+    300.0,
+    90.0
+   ],
+   "text": "Continue",
+   "anchor": [
+    "right",
+    "bottom"
+   ]
+  },
+  "heading": {
+   "at": [
+    20.0,
+    0.0
+   ],
+   "rect": [
+    800.0,
+    60.0,
+    0.0,
+    0.0
+   ],
+   "font": "Large",
+   "text": "Race Results",
+   "string": "SplitScreen_Results_Header"
+  },
+  "table": {
+   "at": [
+    610.0,
+    110.0
+   ],
+   "row": [
+    0.0,
+    2.0,
+    430.0,
+    56.0
+   ],
+   "spacing": 62.0,
+   "place": {
+    "rect": [
+     0.0,
+     30.0,
+     0.0,
+     0.0
+    ],
+    "font": "Large",
+    "align": "left"
+   },
+   "driver": {
+    "rect": [
+     70.0,
+     30.0,
+     0.0,
+     0.0
+    ],
+    "font": "Large",
+    "align": "left"
+   },
+   "points": {
+    "rect": [
+     400.0,
+     30.0,
+     0.0,
+     0.0
+    ],
+    "font": "Large",
+    "align": "right"
+   },
+   "car": false
+  }
+ }
+}

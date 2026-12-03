@@ -1,0 +1,3834 @@
+{
+ "source": "VuSpreadsheetAsset PowerUps, Drivers; PowerUpDB; CarEffectDB; ExplosionDB; ConstantDB PowerUps; VuTemplateAsset Gameplay/Gameplay_Powerup, UI/HUD_Buttons; exe VuPowerUpEntity, VuPowerUpManager, VuHUDPowerUpSlotEntity, VuHUDCharacterAbilityEntity",
+ "space": "Vu: X right, Y forward, Z up (metres)",
+ "slotMachine": {
+  "time": 1.0,
+  "tick": 0.1
+ },
+ "minPickupInterval": 1.0,
+ "groups": [
+  {
+   "name": "Throw",
+   "variations": [
+    {
+     "charges": 1,
+     "curve": [
+      [
+       0.0,
+       0.5
+      ],
+      [
+       1.0,
+       0.75
+      ]
+     ]
+    },
+    {
+     "charges": 2,
+     "curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "charges": 3,
+     "curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "powerUps": [
+    "Firework",
+    "Fireball",
+    "Scattershot",
+    "FreezeRay",
+    "EarthStrike"
+   ]
+  },
+  {
+   "name": "Seek",
+   "variations": [
+    {
+     "charges": 1,
+     "curve": [
+      [
+       0.0,
+       0.25
+      ],
+      [
+       1.0,
+       0.375
+      ]
+     ]
+    },
+    {
+     "charges": 2,
+     "curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.25
+      ]
+     ]
+    },
+    {
+     "charges": 3,
+     "curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.125
+      ]
+     ]
+    }
+   ],
+   "powerUps": [
+    "HomingMissile",
+    "Tornado",
+    "Hydra",
+    "Lightning",
+    "RemoteControl"
+   ]
+  },
+  {
+   "name": "Defense",
+   "variations": [
+    {
+     "charges": 1,
+     "curve": [
+      [
+       0.0,
+       2.0
+      ],
+      [
+       100.0,
+       2.0
+      ],
+      [
+       200.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "powerUps": [
+    "OilSlick",
+    "ChickenCrate",
+    "MysteryCrate",
+    "Fake",
+    "Spring",
+    "Toughness"
+   ]
+  },
+  {
+   "name": "Global",
+   "variations": [
+    {
+     "charges": 1,
+     "curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       25.0,
+       1.0
+      ],
+      [
+       150.0,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "powerUps": [
+    "LowGravity",
+    "BigTires",
+    "Confusion",
+    "NitroCar",
+    "BallChain",
+    "Earthquake"
+   ]
+  },
+  {
+   "name": "LongShot",
+   "variations": [
+    {
+     "charges": 1,
+     "curve": [
+      [
+       100.0,
+       0.0
+      ],
+      [
+       150.0,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "powerUps": [
+    "DeathBat",
+    "PoliceChase"
+   ]
+  },
+  {
+   "name": "SpikedTires",
+   "variations": [
+    {
+     "charges": 1,
+     "weight": 1.0
+    }
+   ],
+   "powerUps": [
+    "SpikedTires"
+   ]
+  },
+  {
+   "name": "Boost",
+   "variations": [
+    {
+     "charges": 1,
+     "curve": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       100.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "charges": 2,
+     "curve": [
+      [
+       25.0,
+       0.0
+      ],
+      [
+       125.0,
+       2.0
+      ]
+     ]
+    },
+    {
+     "charges": 3,
+     "curve": [
+      [
+       50.0,
+       0.0
+      ],
+      [
+       150.0,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "powerUps": [
+    "Boost"
+   ]
+  },
+  {
+   "name": "Shield",
+   "variations": [
+    {
+     "charges": 1,
+     "curve": [
+      [
+       0.0,
+       2.0
+      ],
+      [
+       150.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "powerUps": [
+    "BasicShield"
+   ]
+  }
+ ],
+ "powerUps": {
+  "Firework": {
+   "group": "Throw",
+   "price": 0,
+   "weight": 0.0,
+   "icon": "ui/powerups/Firework.png"
+  },
+  "Fireball": {
+   "group": "Throw",
+   "price": 20,
+   "weight": 5.0,
+   "icon": "ui/powerups/Fireball.png"
+  },
+  "Scattershot": {
+   "group": "Throw",
+   "price": 60,
+   "weight": 1.67,
+   "icon": "ui/powerups/Scattershot.png"
+  },
+  "FreezeRay": {
+   "group": "Throw",
+   "price": 40,
+   "weight": 2.5,
+   "icon": "ui/powerups/FreezeRay.png"
+  },
+  "EarthStrike": {
+   "group": "Throw",
+   "price": 40,
+   "weight": 2.5,
+   "icon": "ui/powerups/EarthStrike.png"
+  },
+  "HomingMissile": {
+   "group": "Seek",
+   "price": 0,
+   "weight": 0.0,
+   "icon": "ui/powerups/HomingMissile.png"
+  },
+  "Tornado": {
+   "group": "Seek",
+   "price": 20,
+   "weight": 5.0,
+   "icon": "ui/powerups/Tornado.png"
+  },
+  "Hydra": {
+   "group": "Seek",
+   "price": 60,
+   "weight": 1.67,
+   "icon": "ui/powerups/Hydra.png"
+  },
+  "Lightning": {
+   "group": "Seek",
+   "price": 40,
+   "weight": 2.5,
+   "icon": "ui/powerups/Lightning.png"
+  },
+  "RemoteControl": {
+   "group": "Seek",
+   "price": 60,
+   "weight": 1.67,
+   "icon": "ui/powerups/RemoteControl.png"
+  },
+  "OilSlick": {
+   "group": "Defense",
+   "price": 0,
+   "weight": 0.0,
+   "icon": "ui/powerups/OilSlick.png"
+  },
+  "ChickenCrate": {
+   "group": "Defense",
+   "price": 20,
+   "weight": 5.0,
+   "icon": "ui/powerups/ChickenCrate.png"
+  },
+  "MysteryCrate": {
+   "group": "Defense",
+   "price": 40,
+   "weight": 2.5,
+   "icon": "ui/powerups/MysteryCrate.png"
+  },
+  "Fake": {
+   "group": "Defense",
+   "price": 40,
+   "weight": 2.5,
+   "icon": "ui/powerups/Fake.png"
+  },
+  "Spring": {
+   "group": "Defense",
+   "price": 40,
+   "weight": 2.5,
+   "icon": "ui/powerups/Spring.png"
+  },
+  "Toughness": {
+   "group": "Defense",
+   "price": 20,
+   "weight": 5.0,
+   "icon": "ui/powerups/Toughness.png"
+  },
+  "LowGravity": {
+   "group": "Global",
+   "price": 0,
+   "weight": 0.0,
+   "icon": "ui/powerups/LowGravity.png"
+  },
+  "BigTires": {
+   "group": "Global",
+   "price": 20,
+   "weight": 5.0,
+   "icon": "ui/powerups/BigTires.png"
+  },
+  "Confusion": {
+   "group": "Global",
+   "price": 60,
+   "weight": 1.67,
+   "icon": "ui/powerups/Confusion.png"
+  },
+  "NitroCar": {
+   "group": "Global",
+   "price": 40,
+   "weight": 2.5,
+   "icon": "ui/powerups/NitroCar.png"
+  },
+  "BallChain": {
+   "group": "Global",
+   "price": 40,
+   "weight": 2.5,
+   "icon": "ui/powerups/BallChain.png"
+  },
+  "Earthquake": {
+   "group": "Global",
+   "price": 20,
+   "weight": 5.0,
+   "icon": "ui/powerups/Earthquake.png"
+  },
+  "DeathBat": {
+   "group": "LongShot",
+   "price": 0,
+   "weight": 0.0,
+   "icon": "ui/powerups/DeathBat.png"
+  },
+  "PoliceChase": {
+   "group": "LongShot",
+   "price": 60,
+   "weight": 1.67,
+   "icon": "ui/powerups/PoliceChase.png"
+  },
+  "SpikedTires": {
+   "group": "SpikedTires",
+   "price": 0,
+   "weight": 0.0,
+   "icon": "ui/powerups/SpikedTires.png"
+  },
+  "Boost": {
+   "group": "Boost",
+   "price": 0,
+   "weight": 0.0,
+   "icon": "ui/powerups/Boost.png"
+  },
+  "BasicShield": {
+   "group": "Shield",
+   "price": 0,
+   "weight": 0.0,
+   "icon": "ui/powerups/BasicShield.png"
+  }
+ },
+ "drivers": {
+  "Rad": {
+   "chargeTime": 15.0,
+   "icon": "ui/abilities/Rad.png"
+  },
+  "Hula": {
+   "chargeTime": 15.0,
+   "icon": "ui/abilities/Hula.png"
+  },
+  "BeachBro": {
+   "chargeTime": 16.0,
+   "icon": "ui/abilities/BeachBro.png"
+  },
+  "Lucha": {
+   "chargeTime": 12.0,
+   "icon": "ui/abilities/Lucha.png"
+  },
+  "Disco": {
+   "chargeTime": 9.0,
+   "icon": "ui/abilities/Disco.png"
+  },
+  "Tribal": {
+   "chargeTime": 9.0,
+   "icon": "ui/abilities/Tribal.png"
+  },
+  "Roller": {
+   "chargeTime": 12.0,
+   "icon": "ui/abilities/Roller.png"
+  },
+  "Alien": {
+   "chargeTime": 13.0,
+   "icon": "ui/abilities/Alien.png"
+  },
+  "Bunny": {
+   "chargeTime": 13.0,
+   "icon": "ui/abilities/Bunny.png"
+  },
+  "Skeleton": {
+   "chargeTime": 10.0,
+   "icon": "ui/abilities/Skeleton.png"
+  }
+ },
+ "effects": {
+  "EarthStrike": {
+   "Type": "VuCarShootEarthStrikeEffect",
+   "MissileData": {
+    "Range": 100,
+    "TireTrackType": "EarthStrike",
+    "TireTrackScaleV": 4.0,
+    "CollisionRadius": 3.0,
+    "Gravity": 20,
+    "CarEffect": "EarthStrikeVictim",
+    "TireTrackWidth": 2.0,
+    "Altitute": 2.0,
+    "TireTrackFadeTime": 2.0,
+    "GroundSnapFactor": 0.5,
+    "LoopingPfx": "Powerup/Throw/EarthStrike",
+    "LoopingSfx": "PowerUps/EarthStrike_Fire",
+    "EndSfx": "PowerUps/EarthStrike_Impact",
+    "EndPfx": "Powerup/Throw/EarthStrike_Impact",
+    "Speed": 250,
+    "Explosion": "Generic_Small"
+   }
+  },
+  "Alien": {
+   "StartSfx": "CharacterAbility/Alien_Teleport",
+   "Range": 120,
+   "SuccessPfx": {
+    "Name": "CharacterAbility/Alien_Success"
+   },
+   "SuccessSfx": "CharacterAbility/Alien_Success",
+   "ReapplyType": "Ignore",
+   "Duration": 2,
+   "FailSfx": "CharacterAbility/Alien_Fail",
+   "LoopingPfx": {
+    "Name": "CharacterAbility/Alien_Looping"
+   },
+   "Type": "VuCarTranslocateEffect"
+  },
+  "Earthquake": {
+   "CarEffect": "EarthquakeVictim",
+   "Type": "VuCarStartGlobalEffect",
+   "StartDistance": -25
+  },
+  "Boost": {
+   "Power": 1.2,
+   "StartSfx": "PowerUps/Boost",
+   "ReapplyType": "Stack",
+   "Duration": 3,
+   "InstantRatio": 0.5,
+   "LoopingPfx": {
+    "Name": "Powerup/BoostNew"
+   },
+   "Type": "VuCarBoostEffect",
+   "Speed": 30
+  },
+  "Fake": {
+   "Type": "VuCarDropFakeEffect",
+   "FakeData": {
+    "StaticPfx": "Powerup/Defense/Fake",
+    "CarEffect": "FakeVictim",
+    "DrawDistance": 300,
+    "CollisionOffset": {
+     "Y": 0,
+     "X": 0,
+     "Z": 2
+    },
+    "CollisionSphere": {
+     "Radius": 1.5
+    },
+    "BreakPfx": "",
+    "BreakSfx": "PowerUps/PowerupActivate",
+    "Explosion": "Generic_Medium"
+   }
+  },
+  "BallChainVictim": {
+   "Blockable": true,
+   "ModelAsset": "Powerup/BallChain",
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/BallChain",
+   "MountPoint": "BallChain",
+   "LoopingSfx": "PowerUps/BallChain",
+   "Type": "VuCarAttachRagdollEffect",
+   "AttachedBody": "Root",
+   "Ragdoll": "PowerUp_BallChain"
+  },
+  "Lightning": {
+   "StartSfx": "PowerUps/Lightning",
+   "Type": "VuCarShootLightningEffect",
+   "LightningData": {
+    "Displacement": 5,
+    "Range": 100,
+    "TargetAcquisitionCone": 120,
+    "Color": {
+     "G": 255,
+     "B": 255,
+     "R": 255
+    },
+    "CarEffect": "LightningVictim",
+    "BoltCount": 1,
+    "LifeTime": 1,
+    "Detail": 5,
+    "Explosion": "Generic_Small",
+    "Width": 0.25
+   }
+  },
+  "OilSlick": {
+   "StartSfx": "PowerUps/OilSlick",
+   "OilSlickData": {
+    "OffsetZ": 0.01,
+    "DrawDist": 100,
+    "CarEffect": "OilyTiresVictim",
+    "Size": {
+     "Y": 4.0,
+     "X": 4.0
+    },
+    "DiffuseTint": {
+     "G": 255,
+     "B": 255,
+     "R": 255
+    },
+    "Material": "Pfx/OilSlick",
+    "AmbientTint": {
+     "G": 100,
+     "B": 100,
+     "R": 100
+    }
+   },
+   "Type": "VuCarDropOilSlickEffect"
+  },
+  "Hydra": {
+   "StartSfx": "PowerUps/Hydra_Start",
+   "PitchRange": [
+    10,
+    20
+   ],
+   "YawRange": [
+    -45,
+    45
+   ],
+   "MissileCount": 5,
+   "Type": "VuCarShootHydraEffect",
+   "MissileData": {
+    "PreHomingRange": 50,
+    "CarCollisionRadius": 1.0,
+    "Range": 250,
+    "TargetAcquisitionCone": 140,
+    "Gravity": 4,
+    "CarEffect": "HydraVictim",
+    "Altitute": 2.0,
+    "GroundSnapFactor": 0.5,
+    "LoopingPfx": "Powerup/Seek/Hydra",
+    "LoopingSfx": "PowerUps/Hydra_Loop",
+    "EndSfx": "PowerUps/Hydra_Impact",
+    "EndPfx": "Powerup/Seek/Hydra_Impact",
+    "Speed": 180,
+    "Explosion": "Generic_Small"
+   }
+  },
+  "FakeVictim": {
+   "Blockable": true,
+   "HitNotification": "UI/Powerup/Fake",
+   "Type": "VuCarRagdollEffect"
+  },
+  "FireballVictim": {
+   "Blockable": true,
+   "Scoring": "ShootingGallery",
+   "HitNotification": "UI/Powerup/Fireball",
+   "Type": "VuCarRagdollEffect"
+  },
+  "FreezeRay": {
+   "StartSfx": "PowerUps/FreezeRay_Fire",
+   "Type": "VuCarShootMissileEffect",
+   "MissileData": {
+    "CarCollisionRadius": 3.0,
+    "Range": 300,
+    "Gravity": 10,
+    "CarEffect": "FreezeRayVictim",
+    "LoopSfx": "PowerUps/FreezeRay_Loop",
+    "Altitute": 2.5,
+    "GroundSnapFactor": 0.3,
+    "LoopingPfx": "Powerup/Throw/FreezeRay",
+    "EndSfx": "PowerUps/FreezeRay_Impact",
+    "EndPfx": "Powerup/Throw/FreezeRay_Impact",
+    "Speed": 250,
+    "Explosion": "Generic_Small"
+   }
+  },
+  "ChickenCrate": {
+   "BreakableData": {
+    "MaxLinVel": {
+     "Y": 5,
+     "X": 5,
+     "Z": 8
+    },
+    "MinLinVel": {
+     "Y": 0,
+     "X": -5,
+     "Z": 0
+    },
+    "FadeTime": 2.0,
+    "Model": "NPC/Chicken_Crate",
+    "DrawDistance": 300,
+    "BreakableModel": "NPC/Chicken_Crate_broken",
+    "CollisionBox": {
+     "Y": 2.2,
+     "X": 3.5,
+     "Z": 2.2
+    },
+    "CollisionOffset": {
+     "Y": 0,
+     "X": 0,
+     "Z": 1.1
+    },
+    "FadeDelay": 0.5,
+    "CarEffects": [
+     "ChickenCrateVictim"
+    ],
+    "PropType": "Large",
+    "MinAngVel": {
+     "Y": -280,
+     "X": -280,
+     "Z": -280
+    },
+    "BreakPfx": "Impact/Crate_Chicken",
+    "MaxVelDamping": 0.2,
+    "BreakSfx": "Environment/Break_ChickenCrate",
+    "MinVelDamping": 0,
+    "MaxAngVel": {
+     "Y": 280,
+     "X": 280,
+     "Z": 280
+    }
+   },
+   "Type": "VuCarDropBreakableEffect"
+  },
+  "RemoteControlVictim": {
+   "RagdollPfx": {
+    "Pos": {
+     "Y": 0,
+     "X": 0,
+     "Z": 2
+    },
+    "Rot": {
+     "Y": 0,
+     "X": 0,
+     "Z": 0
+    },
+    "Name": "Powerup/Seek/RemoteControl_Looping",
+    "Bone": "joint4"
+   },
+   "StartSfx": "PowerUps/RemoteControl_EffectStart",
+   "Blockable": true,
+   "ModelAsset": "Powerup/RemoteControl",
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/RemoteControl",
+   "MountPoint": "RemoteControl",
+   "LoopingSfx": "PowerUps/RemoteControl_Loop",
+   "Type": "VuCarRemoteControlEffect",
+   "AttachedBody": "Root",
+   "Ragdoll": "PowerUp_RemoteControl"
+  },
+  "HomingMissile": {
+   "StartSfx": "PowerUps/Homing_Start",
+   "Type": "VuCarShootMissileEffect",
+   "MissileData": {
+    "PreHomingRange": 15,
+    "CarCollisionRadius": 1.0,
+    "Range": 150,
+    "TargetAcquisitionCone": 120,
+    "Gravity": 20,
+    "CarEffect": "HomingMissileVictim",
+    "Altitute": 2.0,
+    "GroundSnapFactor": 0.5,
+    "LoopingPfx": "Powerup/Seek/Homing",
+    "LoopingSfx": "PowerUps/Homing_Loop",
+    "EndSfx": "PowerUps/Homing_End",
+    "EndPfx": "Powerup/Seek/Homing_Impact",
+    "Speed": 200,
+    "Explosion": "Generic_Medium"
+   }
+  },
+  "BigTires": {
+   "CarEffect": "BigTiresVictim",
+   "Type": "VuCarStartGlobalEffect",
+   "StartDistance": -25
+  },
+  "Tribal": {
+   "Type": "VuCarShootBestLineMissileEffect",
+   "MissileData": {
+    "FadeTime": 2.0,
+    "CarEffect": "TikiCurse",
+    "Altitute": 4.0,
+    "LifeTime": 5.0,
+    "LoopingPfx": "CharacterAbility/Tribal",
+    "CarApplyRadius": 20,
+    "LoopingSfx": "CharacterAbility/Tribal_Loop",
+    "Speed": 200
+   }
+  },
+  "RollerDerbyVictim": {
+   "StartSfx": "CharacterAbility/Roller_Impact",
+   "Blockable": true,
+   "StartPfx": {
+    "Name": "CharacterAbility/Roller_Impact"
+   },
+   "Scoring": "DemolitionDerby",
+   "HitNotification": "UI/CharacterAbility/Roller",
+   "Type": "VuCarRagdollEffect"
+  },
+  "ChickenCrateVictim": {
+   "Blockable": true,
+   "SplatPfxDist": 8,
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/ChickenCrate",
+   "FinishLineAchievement": 29,
+   "Type": "VuCarSplatEffect",
+   "SoftKillTime": 1,
+   "SplatPfx": "Powerup/Defense/ChickenCrate_Looping"
+  },
+  "Toughness": {
+   "StartSfx": "PowerUps/Tough_Activate",
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "SmashCarEffect": "ToughnessVictim",
+   "LoopingPfx": {
+    "Mount": "Toughness",
+    "Name": "Powerup/Toughness_Active"
+   },
+   "LoopingSfx": "PowerUps/Tough_Loop",
+   "Type": "VuCarToughnessEffect"
+  },
+  "DeathBat": {
+   "StartSfx": "PowerUps/DeathBat_action",
+   "Type": "VuCarShootFirstMissileEffect",
+   "MissileData": {
+    "CarCollisionRadius": 1.0,
+    "TargetAcquisitionCone": 180,
+    "CarEffect": "DeathBatVictim",
+    "InnocentBystanderSfx": "PowerUps/DeathBat_Skim",
+    "Altitute": 2.0,
+    "LoopingPfx": "Powerup/LongShot/DeathBat",
+    "LoopingSfx": "PowerUps/DeathBat_loop",
+    "EndSfx": "PowerUps/DeathBat_end",
+    "EndPfx": "Powerup/LongShot/DeathBat_Impact",
+    "Speed": 200,
+    "HomingRange": 100,
+    "Explosion": "PowerUp_DeathBat"
+   }
+  },
+  "TornadoVictim": {
+   "Blockable": true,
+   "Turns": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "ReapplyType": "Ignore",
+   "Duration": 3,
+   "HitNotification": "UI/Powerup/Tornado",
+   "LoopingPfx": {
+    "Name": "Powerup/Seek/Tornado"
+   },
+   "LoopingSfx": "PowerUps/Tornado_Impact",
+   "Type": "VuCarTornadoEffect"
+  },
+  "TikiCurse": {
+   "Blockable": true,
+   "SplatPfxDist": 8,
+   "ReapplyType": "Replace",
+   "Duration": 8,
+   "HitNotification": "UI/CharacterAbility/Tribal",
+   "Type": "VuCarSplatEffect",
+   "SoftKillTime": 1,
+   "SplatPfx": "CharacterAbility/Tribal_Splat"
+  },
+  "WrestlingVictim": {
+   "StartSfx": "CharacterAbility/Lucha_Impact",
+   "VerticalSpeed": 50,
+   "Blockable": true,
+   "StartPfx": {
+    "Pos": {
+     "Y": 1,
+     "Z": 0.5
+    },
+    "Name": "CharacterAbility/Lucha_Impact"
+   },
+   "ReapplyType": "Ignore",
+   "Duration": 1,
+   "HitNotification": "UI/CharacterAbility/Lucha",
+   "Rotation": 360,
+   "Type": "VuCarWrestlingVictimEffect"
+  },
+  "MysteryCrate": {
+   "BreakableData": {
+    "MaxLinVel": {
+     "Y": 5,
+     "X": 5,
+     "Z": 8
+    },
+    "MinLinVel": {
+     "Y": 0,
+     "X": -5,
+     "Z": 0
+    },
+    "FadeTime": 2.0,
+    "Model": "Powerup/MysteryCrate",
+    "DrawDistance": 300,
+    "BreakableModel": "Powerup/MysteryCrate_broken",
+    "CollisionBox": {
+     "Y": 2.5,
+     "X": 2.5,
+     "Z": 2.5
+    },
+    "CollisionOffset": {
+     "Y": 0,
+     "X": 0,
+     "Z": 1.25
+    },
+    "FadeDelay": 0.5,
+    "CarEffects": [
+     "BigTiresVictim",
+     "LowGravityVictim",
+     "ConfusionVictim",
+     "FreezeRayVictim",
+     "NitroCarVictim",
+     "OilyTiresVictim"
+    ],
+    "PropType": "Tiny",
+    "MinAngVel": {
+     "Y": -280,
+     "X": -280,
+     "Z": -280
+    },
+    "BreakPfx": "",
+    "MaxVelDamping": 0.2,
+    "BreakSfx": "Environment/Break_Wood_Small",
+    "MinVelDamping": 0,
+    "MaxAngVel": {
+     "Y": 280,
+     "X": 280,
+     "Z": 280
+    }
+   },
+   "Type": "VuCarDropBreakableEffect"
+  },
+  "BallChain": {
+   "CarEffect": "BallChainVictim",
+   "Type": "VuCarStartGlobalEffect",
+   "StartDistance": -25
+  },
+  "SpikedTires": {
+   "TractionFactor": 2.0,
+   "ReapplyType": "Replace",
+   "Duration": 10,
+   "Type": "VuCarChangeTractionEffect",
+   "WheelScaleX": 2.0
+  },
+  "BigTiresVictim": {
+   "WheelScale": 2,
+   "Blockable": true,
+   "SpringFactor": 2,
+   "BounceSfx": "PowerUps/Spring",
+   "BounceSfxThreshold": 0.25,
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/BigTires",
+   "Type": "VuCarChangeTiresEffect",
+   "DampingFactor": 0
+  },
+  "Bunny": {
+   "MaxCount": 20,
+   "ReapplyType": "Ignore",
+   "Duration": 4,
+   "Type": "VuCarShootMissilesEffect",
+   "MissileData": {
+    "StartSfx": "CharacterAbility/Bunny_Shoot",
+    "CarCollisionRadius": 1.0,
+    "Range": 200,
+    "Gravity": 20,
+    "CarEffect": "BunnyVictim",
+    "Altitute": 2.0,
+    "GroundSnapFactor": 0.5,
+    "LoopingPfx": "CharacterAbility/Bunny",
+    "EndSfx": "PowerUps/Firework_end",
+    "EndPfx": "CharacterAbility/Bunny_Impact",
+    "Speed": 170,
+    "Explosion": "Generic_Small"
+   }
+  },
+  "Skeleton": {
+   "StartSfx": "CharacterAbility/Skeleton_Invisibility",
+   "RemoveEffects": [
+    "VuCarOnFireEffect",
+    "VuCarPlantVictimEffect",
+    "VuCarSplatEffect",
+    "VuCarDiscoEffect",
+    "VuCarEarthquakeEffect",
+    "VuCarAttachRagdollEffect",
+    "VuCarRemoteControlEffect",
+    "VuCarNitroEffect",
+    "VuLowGravityEffect",
+    "VuCarConfusionEffect",
+    "VuCarChangeTiresEffect",
+    "VuCarOilyTiresEffect",
+    "VuCarFreezeEffect"
+   ],
+   "OverrideColor": {
+    "G": 255,
+    "B": 200,
+    "R": 0
+   },
+   "ReapplyType": "Ignore",
+   "Duration": 8,
+   "LoopingPfx": {
+    "Pos": {
+     "Z": 0.5
+    },
+    "Name": "CharacterAbility/Skeleton_Looping"
+   },
+   "Type": "VuCarGhostEffect",
+   "CarAlpha": 0.25
+  },
+  "ScattershotVictim": {
+   "Blockable": true,
+   "Scoring": "ShootingGallery",
+   "HitNotification": "UI/Powerup/Scattershot",
+   "Type": "VuCarRagdollEffect"
+  },
+  "DeathBatVictim": {
+   "Blockable": true,
+   "Scoring": "ShootingGallery",
+   "HitNotification": "UI/Powerup/DeathBat",
+   "Type": "VuCarRagdollEffect"
+  },
+  "HomingMissileVictim": {
+   "Blockable": true,
+   "Scoring": "ShootingGallery",
+   "HitNotification": "UI/Powerup/HomingMissile",
+   "Type": "VuCarRagdollEffect"
+  },
+  "BasicShield": {
+   "RemoveEffects": [
+    "VuCarOnFireEffect",
+    "VuCarPlantVictimEffect",
+    "VuCarSplatEffect",
+    "VuCarDiscoEffect",
+    "VuCarEarthquakeEffect",
+    "VuCarAttachRagdollEffect",
+    "VuCarRemoteControlEffect",
+    "VuCarNitroEffect",
+    "VuLowGravityEffect",
+    "VuCarConfusionEffect",
+    "VuCarChangeTiresEffect",
+    "VuCarOilyTiresEffect",
+    "VuCarFreezeEffect"
+   ],
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "LoopingPfx": {
+    "Name": "Powerup/Defense/BasicShield"
+   },
+   "LoopingSfx": "PowerUps/CoinMagnet",
+   "Type": "VuCarShieldEffect"
+  },
+  "PoliceChase": {
+   "Power": 2.0,
+   "TractionFactor": 2.0,
+   "ReapplyType": "Replace",
+   "Duration": 8,
+   "LoopingPfx": {
+    "Mount": "PoliceChase",
+    "Name": "Powerup/LongShot/PoliceChase"
+   },
+   "LoopingSfx": "Vehicles/Siren",
+   "Type": "VuCarSuperEffect",
+   "Speed": 30,
+   "Sirens": [
+    {
+     "RelRot": {
+      "Y": 0,
+      "X": 90,
+      "Z": 0
+     },
+     "PenumbraAngle": 10,
+     "QueryRadius": 1,
+     "TextureSizeScreenSpace": false,
+     "RotationAmount": 180,
+     "Pattern": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.075,
+       0.0
+      ],
+      [
+       0.125,
+       1.0
+      ],
+      [
+       0.175,
+       1.0
+      ],
+      [
+       0.225,
+       0.0
+      ],
+      [
+       0.3,
+       0.0
+      ]
+     ],
+     "DrawDist": 150,
+     "TextureSize": 3.0,
+     "TextureName": "Pfx/Corona_cartoon",
+     "ConeAngle": 180,
+     "Mount": "PoliceChase",
+     "FadeDist": 50,
+     "RotationOffset": 45,
+     "RelPos": {
+      "Y": 0.1,
+      "X": -0.5,
+      "Z": 0.4
+     },
+     "TextureColor": {
+      "G": 117,
+      "B": 255,
+      "R": 25
+     }
+    },
+    {
+     "RelRot": {
+      "Y": 0,
+      "X": 90,
+      "Z": 0
+     },
+     "PenumbraAngle": 10,
+     "QueryRadius": 1,
+     "TextureSizeScreenSpace": false,
+     "RotationAmount": 180,
+     "Pattern": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       0.025,
+       1.0
+      ],
+      [
+       0.075,
+       0.0
+      ],
+      [
+       0.225,
+       0.0
+      ],
+      [
+       0.275,
+       1.0
+      ],
+      [
+       0.3,
+       1.0
+      ]
+     ],
+     "DrawDist": 150,
+     "TextureSize": 3.0,
+     "TextureName": "Pfx/Corona_cartoon",
+     "ConeAngle": 180,
+     "Mount": "PoliceChase",
+     "FadeDist": 50,
+     "RotationOffset": 0,
+     "RelPos": {
+      "Y": 0.1,
+      "X": 0.5,
+      "Z": 0.4
+     },
+     "TextureColor": {
+      "G": 28,
+      "B": 25,
+      "R": 255
+     }
+    }
+   ],
+   "SoftKillTime": 1
+  },
+  "BeachBro": {
+   "ShootCount": 10,
+   "ShootSpeed": 150,
+   "ShootSpread": 20,
+   "ReapplyType": "Ignore",
+   "Duration": 2,
+   "BallData": {
+    "StartSfx": "CharacterAbility/BeachBro_BallDrop",
+    "LinearDamping": 0.25,
+    "Mass": 10,
+    "SelfCollisionTime": 5,
+    "CarEffect": "BeachBroVictim",
+    "Model": "CharacterAbility/BeachBall",
+    "DrawDistance": 300,
+    "Radius": 0.75,
+    "LifeTime": 10,
+    "SpringSfx": "PowerUps/Spring"
+   },
+   "Type": "VuCarDropBallsEffect",
+   "DropSpread": 150,
+   "DropCount": 20,
+   "DropSpeed": 40
+  },
+  "BoostStart": {
+   "StartSfx": "PowerUps/PowerupActivate",
+   "Angle": 20,
+   "Duration": 1,
+   "Amount": 0.8,
+   "Type": "VuCarBoostStartEffect"
+  },
+  "FlowerVictim": {
+   "Blockable": true,
+   "SplatPfxDist": 8,
+   "ReapplyType": "Replace",
+   "Duration": 2,
+   "HitNotification": "UI/CharacterAbility/Hula",
+   "LoopingPfx": {
+    "Name": "CharacterAbility/Hula_Opponent"
+   },
+   "LoopingSfx": "CharacterAbility/Hula_ImpactLoop",
+   "Type": "VuCarPlantVictimEffect",
+   "PhysicsDamping": 0.25,
+   "PhysicsDuration": 0.5,
+   "SoftKillTime": 1,
+   "SplatPfx": "CharacterAbility/Hula_Splat"
+  },
+  "NitroCarVictim": {
+   "Blockable": true,
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/NitroCar",
+   "LoopingPfx": {
+    "Mount": "Nitro",
+    "Name": "Powerup/Global/NitroCar_Active"
+   },
+   "LoopingSfx": "PowerUps/NitroCar",
+   "Type": "VuCarNitroEffect",
+   "Explosion": "PowerUp_NitroCar"
+  },
+  "Rad": {
+   "Power": 2.0,
+   "StartSfx": "PowerUps/PowerupActivate",
+   "MaxCount": 40,
+   "FadeTime": 1,
+   "CarEffect": "RadVictim",
+   "TractionFactor": 2.0,
+   "ItemPfx": "CharacterAbility/Rad_Firetracks",
+   "Radius": 1.0,
+   "LifeTime": 10,
+   "ReapplyType": "Ignore",
+   "Duration": 5,
+   "LoopingPfx": {
+    "Name": "CharacterAbility/Rad"
+   },
+   "LoopingSfx": "CharacterAbility/Rad_Loop",
+   "Type": "VuCarPlantEffect",
+   "MaxHeight": 5.0,
+   "Speed": 50
+  },
+  "LavaBurn": {
+   "Blockable": true,
+   "ReapplyType": "Replace",
+   "Duration": 3,
+   "LoopingPfx": {
+    "Name": "Car/LavaBurn"
+   },
+   "Animation": "Character/DriverA/Driving_OnFire",
+   "LoopingSfx": "Environment/Fire_Medium",
+   "Type": "VuCarOnFireEffect",
+   "PhysicsDamping": 0.3
+  },
+  "EarthStrikeVictim": {
+   "StartSfx": "PowerUps/Spring",
+   "VerticalSpeed": 50,
+   "Blockable": true,
+   "ReapplyType": "Ignore",
+   "Duration": 1,
+   "HitNotification": "UI/Powerup/EarthStrike",
+   "Type": "VuCarSpringEffect"
+  },
+  "Fireball": {
+   "StartSfx": "PowerUps/Fireball_Fire",
+   "Type": "VuCarShootMissileEffect",
+   "MissileData": {
+    "CarCollisionRadius": 3.0,
+    "Range": 300,
+    "AoeDist": 10.0,
+    "Gravity": 10,
+    "CarEffect": "FireballVictim",
+    "Altitute": 2.5,
+    "GroundSnapFactor": 0.3,
+    "LoopingPfx": "Powerup/Throw/Fireball",
+    "LoopingSfx": "PowerUps/Fireball_Loop",
+    "EndSfx": "PowerUps/Fireball_Impact",
+    "EndPfx": "Powerup/Throw/Fireball_Impact",
+    "Speed": 250,
+    "Explosion": "PowerUp_Fireball"
+   }
+  },
+  "ConfusionVictim": {
+   "Blockable": true,
+   "StartPfx": {
+    "Pos": {
+     "Y": 0,
+     "X": 0.5,
+     "Z": 0
+    },
+    "Rot": {
+     "Y": 90,
+     "X": 0,
+     "Z": 0
+    },
+    "Name": "Powerup/Global/Confusion_Start",
+    "Bone": "Head"
+   },
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/Confusion",
+   "LoopingPfx": {
+    "Pos": {
+     "Y": 0,
+     "X": 0.5,
+     "Z": 0
+    },
+    "Rot": {
+     "Y": 90,
+     "X": 0,
+     "Z": 0
+    },
+    "Name": "Powerup/Global/Confusion_Looping",
+    "Bone": "Head"
+   },
+   "LoopingSfx": "PowerUps/Confusion",
+   "StartDelay": 1,
+   "Type": "VuCarConfusionEffect",
+   "EndPfx": {
+    "Pos": {
+     "Y": 0,
+     "X": 0.5,
+     "Z": 0
+    },
+    "Rot": {
+     "Y": 90,
+     "X": 0,
+     "Z": 0
+    },
+    "Name": "Powerup/Global/Confusion_End",
+    "Bone": "Head"
+   },
+   "SoftKillTime": 1
+  },
+  "Hula": {
+   "Power": 2.0,
+   "MaxCount": 40,
+   "FadeTime": 1,
+   "CarEffect": "FlowerVictim",
+   "TractionFactor": 2.0,
+   "ItemPfx": "CharacterAbility/Hula",
+   "Radius": 1.0,
+   "LifeTime": 10,
+   "ReapplyType": "Ignore",
+   "Duration": 5,
+   "LoopingPfx": {
+    "Name": "CharacterAbility/Hula_Activate"
+   },
+   "LoopingSfx": "CharacterAbility/Hula_Loop",
+   "Type": "VuCarPlantEffect",
+   "MaxHeight": 5.0,
+   "Speed": 50
+  },
+  "OilyTiresVictim": {
+   "StartSfx": "PowerUps/OilSlick",
+   "Blockable": true,
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/OilSlick",
+   "SteeringFactor": 2.0,
+   "Type": "VuCarOilyTiresEffect",
+   "SteeringErrorInterval": 1.0,
+   "SteeringErrorAmount": 0.5
+  },
+  "BeachBroVictim": {
+   "VerticalSpeed": 50,
+   "HitNotification": "UI/CharacterAbility/BeachBro",
+   "Type": "VuCarSpringEffect"
+  },
+  "Tornado": {
+   "StartSfx": "PowerUps/Tornado_Start",
+   "Type": "VuCarShootMissileEffect",
+   "MissileData": {
+    "PreHomingRange": 15,
+    "CarCollisionRadius": 1.0,
+    "Range": 250,
+    "TargetAcquisitionCone": 120,
+    "Gravity": 20,
+    "CarEffect": "TornadoVictim",
+    "Altitute": 2.0,
+    "GroundSnapFactor": 0.5,
+    "LoopingPfx": "Powerup/Seek/Tornado",
+    "LoopingSfx": "PowerUps/Tornado_Looping",
+    "EndPfx": "Powerup/Seek/Tornado_Impact",
+    "Speed": 200,
+    "Explosion": "Generic_Small"
+   }
+  },
+  "BlockableRagdoll": {
+   "Blockable": true,
+   "Scoring": "DemolitionDerby",
+   "Type": "VuCarRagdollEffect"
+  },
+  "Roller": {
+   "Power": 2.0,
+   "StartSfx": "CharacterAbility/Roller_Fire",
+   "TractionFactor": 2.0,
+   "ReapplyType": "Ignore",
+   "Duration": 10,
+   "SmashCarEffect": "RollerDerbyVictim",
+   "LoopingPfx": {
+    "Pos": {
+     "Y": 0,
+     "Z": 0.5
+    },
+    "Name": "CharacterAbility/Roller"
+   },
+   "LoopingSfx": "CharacterAbility/Roller_Loop",
+   "Type": "VuCarSuperEffect",
+   "Speed": 40
+  },
+  "LowGravityVictim": {
+   "VerticalSpeed": 20,
+   "Blockable": true,
+   "GravityFactor": 0.33,
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/LowGravity",
+   "LoopingPfx": {
+    "Name": "Powerup/Global/LowGravity_Looping"
+   },
+   "LoopingSfx": "PowerUps/LowGravity",
+   "Type": "VuLowGravityEffect"
+  },
+  "BunnyVictim": {
+   "Blockable": true,
+   "Scoring": "ShootingGallery",
+   "SplatPfxDist": 8,
+   "Duration": 5,
+   "HitNotification": "UI/CharacterAbility/Bunny",
+   "Type": "VuCarRagdollEffect",
+   "SoftKillTime": 1,
+   "SplatPfx": "CharacterAbility/Bunny_Splat"
+  },
+  "Confusion": {
+   "CarEffect": "ConfusionVictim",
+   "Type": "VuCarStartGlobalEffect",
+   "StartDistance": -25
+  },
+  "LowGravity": {
+   "CarEffect": "LowGravityVictim",
+   "Type": "VuCarStartGlobalEffect",
+   "StartDistance": -25
+  },
+  "HydraVictim": {
+   "Blockable": true,
+   "Scoring": "ShootingGallery",
+   "HitNotification": "UI/Powerup/Hydra",
+   "Type": "VuCarRagdollEffect"
+  },
+  "Lucha": {
+   "Power": 2.0,
+   "StartSfx": "CharacterAbility/Lucha_Start",
+   "TractionFactor": 2.0,
+   "ReapplyType": "Ignore",
+   "Duration": 10,
+   "SmashCarEffect": "WrestlingVictim",
+   "LoopingPfx": {
+    "Pos": {
+     "Z": 0.5
+    },
+    "Name": "CharacterAbility/Lucha"
+   },
+   "LoopingSfx": "CharacterAbility/Lucha_Loop",
+   "Type": "VuCarSuperEffect",
+   "Speed": 40
+  },
+  "EarthquakeVictim": {
+   "StartSfx": "Environment/Earthquake",
+   "CamShakeFrequency": 10,
+   "MaxImpulse": 30.0,
+   "Blockable": true,
+   "CamShakeMagnitude": 0.05,
+   "CamShakePriority": 1,
+   "ImpulseFrequency": 5.0,
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/Earthquake",
+   "LoopingPfx": {
+    "Pos": {
+     "Y": 0,
+     "X": 0.5,
+     "Z": 0
+    },
+    "Rot": {
+     "Y": 90,
+     "X": 0,
+     "Z": 0
+    },
+    "Name": "Powerup/Global/Earthquake_Looping",
+    "Bone": "Hips"
+   },
+   "CamShakeFalloffTime": 1.0,
+   "Type": "VuCarEarthquakeEffect"
+  },
+  "FreezeRayVictim": {
+   "StartSfx": "PowerUps/FreezeRay_Effect",
+   "Blockable": true,
+   "ModelAsset": "Powerup/FreezeRay_Cube",
+   "SplatPfxDist": 8,
+   "ReapplyType": "Replace",
+   "Duration": 5,
+   "HitNotification": "UI/Powerup/FreezeRay",
+   "SteeringFactor": 1.0,
+   "LoopingPfx": {
+    "Name": "Powerup/Throw/FreezeRay_Trail"
+   },
+   "ShatterData": {
+    "MaxLinVel": {
+     "Y": 5,
+     "X": 5,
+     "Z": 15
+    },
+    "MinLinVel": {
+     "Y": 0,
+     "X": -5,
+     "Z": 5
+    },
+    "FadeTime": 2.0,
+    "Model": "Powerup/FreezeRay_Cube_broken",
+    "DrawDistance": 300,
+    "FadeDelay": 0.5,
+    "MinAngVel": {
+     "Y": -280,
+     "X": -280,
+     "Z": -280
+    },
+    "MaxVelDamping": 0.2,
+    "MinVelDamping": 0,
+    "MaxAngVel": {
+     "Y": 280,
+     "X": 280,
+     "Z": 280
+    }
+   },
+   "EndSfx": "PowerUps/FreezeRay_Shatter",
+   "Type": "VuCarFreezeEffect",
+   "SteeringErrorInterval": 2.0,
+   "SteeringErrorAmount": 0.5,
+   "SoftKillTime": 1,
+   "SplatPfx": "Powerup/Throw/FreezeRay_Splat"
+  },
+  "LightningVictim": {
+   "StartSfx": "PowerUps/Lightning",
+   "Blockable": true,
+   "StartPfx": {
+    "Name": "Powerup/Seek/Lightning_Impact"
+   },
+   "Scoring": "ShootingGallery",
+   "HitNotification": "UI/Powerup/Lightning",
+   "Type": "VuCarRagdollEffect"
+  },
+  "DiscoVictim": {
+   "StartSfx": "CharacterAbility/Disco_Impact",
+   "Blockable": true,
+   "SplatPfxDist": 8,
+   "ReapplyType": "Ignore",
+   "Duration": 5,
+   "HitNotification": "UI/CharacterAbility/Disco",
+   "SteeringFactor": 2.0,
+   "LoopingPfx": {
+    "Pos": {
+     "Y": 0,
+     "X": 2,
+     "Z": 0
+    },
+    "Rot": {
+     "Y": 90,
+     "X": 0,
+     "Z": 0
+    },
+    "Name": "CharacterAbility/Disco_Looping",
+    "Bone": "Root"
+   },
+   "Animation": "Character/DriverA/Driving_Dance",
+   "Type": "VuCarDiscoEffect",
+   "SteeringErrorInterval": 1.0,
+   "SteeringErrorAmount": 0.5,
+   "SoftKillTime": 1,
+   "SplatPfx": "CharacterAbility/Disco_Splat"
+  },
+  "Firework": {
+   "StartSfx": "PowerUps/Firework_start",
+   "Type": "VuCarShootMissileEffect",
+   "MissileData": {
+    "CarCollisionRadius": 1.0,
+    "Range": 180,
+    "Gravity": 20,
+    "CarEffect": "FireworkVictim",
+    "Altitute": 2.0,
+    "GroundSnapFactor": 0.5,
+    "LoopingPfx": "Powerup/Throw/Firework",
+    "LoopingSfx": "PowerUps/Firework_loop",
+    "EndSfx": "PowerUps/Firework_end",
+    "EndPfx": "Powerup/Throw/Firework_Impact",
+    "Speed": 170,
+    "Explosion": "Generic_Medium"
+   }
+  },
+  "ToughnessVictim": {
+   "StartSfx": "Environment/Break_Police_Car",
+   "Blockable": true,
+   "Scoring": "DemolitionDerby",
+   "HitNotification": "UI/Powerup/Toughness",
+   "Type": "VuCarRagdollEffect"
+  },
+  "RemoteControl": {
+   "StartSfx": "PowerUps/RemoteControl_Start",
+   "Type": "VuCarShootMissileEffect",
+   "MissileData": {
+    "PreHomingRange": 15,
+    "CarCollisionRadius": 1.0,
+    "Range": 250,
+    "TargetAcquisitionCone": 120,
+    "Gravity": 20,
+    "CarEffect": "RemoteControlVictim",
+    "Altitute": 2.0,
+    "GroundSnapFactor": 0.5,
+    "LoopingPfx": "Powerup/Seek/RemoteControl",
+    "EndPfx": "Powerup/Seek/RemoteControl_Impact",
+    "Speed": 200
+   }
+  },
+  "Spring": {
+   "SpringData": {
+    "CarEffect": "SpringVictim",
+    "Model": "Powerup/Spring",
+    "CollisionCylinderZ": {
+     "Radius": 1.1,
+     "Height": 2
+    },
+    "DrawDistance": 300,
+    "CollisionOffset": {
+     "Y": 0,
+     "X": 0,
+     "Z": 1
+    },
+    "Animation": "Powerup/Spring_animAction",
+    "FadeStartTime": 0.5,
+    "FadeDuration": 0.75,
+    "SpringSfx": "PowerUps/Spring"
+   },
+   "Type": "VuCarDropSpringEffect"
+  },
+  "FireworkVictim": {
+   "Blockable": true,
+   "Scoring": "ShootingGallery",
+   "HitNotification": "UI/Powerup/Firework",
+   "Type": "VuCarRagdollEffect"
+  },
+  "Scattershot": {
+   "StartSfx": "PowerUps/Ricochet",
+   "Type": "VuCarScatterShotEffect",
+   "MissileData": [
+    {
+     "CarCollisionRadius": 2.0,
+     "Range": 150,
+     "Gravity": 10,
+     "CarEffect": "ScattershotVictim",
+     "Altitute": 2.5,
+     "RicochetSfx": "PowerUps/Ricochet",
+     "GroundSnapFactor": 0.2,
+     "LoopingPfx": "Powerup/Throw/Scattershot_B",
+     "Ricochet": true,
+     "EndSfx": "PowerUps/Firework_end",
+     "EndPfx": "Powerup/Throw/Scattershot_Impact",
+     "Speed": 200,
+     "AngularOffset": -5,
+     "Explosion": "Generic_Small"
+    },
+    {
+     "CarCollisionRadius": 2.0,
+     "Range": 150,
+     "Gravity": 10,
+     "CarEffect": "ScattershotVictim",
+     "Altitute": 2.5,
+     "RicochetSfx": "PowerUps/Ricochet",
+     "GroundSnapFactor": 0.2,
+     "LoopingPfx": "Powerup/Throw/Scattershot",
+     "Ricochet": true,
+     "EndSfx": "PowerUps/Firework_end",
+     "EndPfx": "Powerup/Throw/Scattershot_Impact",
+     "Speed": 200,
+     "AngularOffset": 0,
+     "Explosion": "Generic_Small"
+    },
+    {
+     "CarCollisionRadius": 2.0,
+     "Range": 150,
+     "Gravity": 10,
+     "CarEffect": "ScattershotVictim",
+     "Altitute": 2.5,
+     "RicochetSfx": "PowerUps/Ricochet",
+     "GroundSnapFactor": 0.2,
+     "LoopingPfx": "Powerup/Throw/Scattershot_C",
+     "Ricochet": true,
+     "EndSfx": "PowerUps/Firework_end",
+     "EndPfx": "Powerup/Throw/Scattershot_Impact",
+     "Speed": 200,
+     "AngularOffset": 5,
+     "Explosion": "Generic_Small"
+    }
+   ]
+  },
+  "RadVictim": {
+   "Blockable": true,
+   "ReapplyType": "Replace",
+   "Duration": 3,
+   "HitNotification": "UI/CharacterAbility/Rad",
+   "LoopingPfx": {
+    "Name": "Car/LavaBurn"
+   },
+   "Animation": "Character/DriverA/Driving_OnFire",
+   "LoopingSfx": "Environment/Fire_Medium",
+   "Type": "VuCarOnFireEffect",
+   "PhysicsDamping": 0.3
+  },
+  "NitroCar": {
+   "CarEffect": "NitroCarVictim",
+   "Type": "VuCarStartGlobalEffect",
+   "StartDistance": -25
+  },
+  "Disco": {
+   "Pfx": {
+    "Name": "CharacterAbility/Disco_Activate"
+   },
+   "Duration": 1,
+   "Type": "VuCarShootBestLineMissileEffect",
+   "MissileData": {
+    "FadeTime": 2.0,
+    "CarEffect": "DiscoVictim",
+    "Altitute": 4.0,
+    "LifeTime": 5.0,
+    "LoopingPfx": "CharacterAbility/Disco",
+    "CarApplyRadius": 20,
+    "LoopingSfx": "CharacterAbility/Disco_Loop",
+    "Speed": 200
+   }
+  },
+  "SpringVictim": {
+   "VerticalSpeed": 50,
+   "HitNotification": "UI/Powerup/Spring",
+   "Type": "VuCarSpringEffect"
+  }
+ },
+ "explosions": {
+  "PowerUp_NitroCar": {
+   "CamShakeDuration": 0,
+   "CamShakeFrequency": 50,
+   "CamShakeMagnitude": 0.25,
+   "CarEffect": "BlockableRagdoll",
+   "CarEffectDist": 10,
+   "BreakableDist": 10,
+   "Impulse": {
+    "OuterRadius": 30,
+    "MinMassImpulse": 30,
+    "MaxMass": 1600,
+    "InnerRadius": 10,
+    "MinMass": 100,
+    "MaxMassImpulse": 10
+   },
+   "OuterRadius": 50,
+   "RumbleLowFreq": 1,
+   "InnerRadius": 10,
+   "BreakableSpeed": 50,
+   "CamShakeFalloffTime": 1,
+   "PfxSystem": "Powerup/Global/NitroCar_Impact",
+   "RumbleHighFreq": 1
+  },
+  "NPC_Yeti": {
+   "CamShakeDuration": 0,
+   "CamShakeFrequency": 50,
+   "CamShakeMagnitude": 0.05,
+   "AudioEvent": "Environment/Break_Stone",
+   "RumbleLowFreqMag": 1,
+   "OuterRadius": 200,
+   "InnerRadius": 50,
+   "CamShakeFalloffTime": 1,
+   "RumbleHighFreqMag": 1
+  },
+  "Generic_Medium": {
+   "CamShakeDuration": 0,
+   "CamShakeFrequency": 50,
+   "CamShakeMagnitude": 0.2,
+   "BreakableDist": 7,
+   "Impulse": {
+    "OuterRadius": 30,
+    "MinMassImpulse": 30,
+    "MaxMass": 1600,
+    "InnerRadius": 10,
+    "MinMass": 100,
+    "MaxMassImpulse": 10
+   },
+   "OuterRadius": 40,
+   "RumbleLowFreq": 0.75,
+   "InnerRadius": 10,
+   "BreakableSpeed": 40,
+   "CamShakeFalloffTime": 0.75,
+   "RumbleHighFreq": 1
+  },
+  "NPC_LavaGuy": {
+   "CamShakeDuration": 0,
+   "CamShakeFrequency": 50,
+   "CamShakeMagnitude": 0.05,
+   "AudioEvent": "Environment/Break_Stone",
+   "RumbleLowFreqMag": 1,
+   "OuterRadius": 200,
+   "InnerRadius": 50,
+   "CamShakeFalloffTime": 1,
+   "RumbleHighFreqMag": 1
+  },
+  "PowerUp_DeathBat": {
+   "CamShakeDuration": 0,
+   "CamShakeFrequency": 50,
+   "CamShakeMagnitude": 0.25,
+   "CarEffect": "DeathBatVictim",
+   "CarEffectSelf": true,
+   "CarEffectDist": 10,
+   "BreakableDist": 10,
+   "Impulse": {
+    "OuterRadius": 30,
+    "MinMassImpulse": 30,
+    "MaxMass": 1600,
+    "InnerRadius": 10,
+    "MinMass": 100,
+    "MaxMassImpulse": 10
+   },
+   "OuterRadius": 50,
+   "RumbleLowFreq": 1,
+   "InnerRadius": 15,
+   "BreakableSpeed": 50,
+   "CamShakeFalloffTime": 1,
+   "RumbleHighFreq": 1
+  },
+  "PowerUp_Fireball": {
+   "CamShakeDuration": 0,
+   "CamShakeFrequency": 50,
+   "CamShakeMagnitude": 0.25,
+   "CarEffect": "FireballVictim",
+   "CarEffectSelf": true,
+   "CarEffectDist": 10,
+   "BreakableDist": 10,
+   "Impulse": {
+    "OuterRadius": 40,
+    "MinMassImpulse": 50,
+    "MaxMass": 1600,
+    "InnerRadius": 10,
+    "MinMass": 100,
+    "MaxMassImpulse": 20
+   },
+   "OuterRadius": 50,
+   "RumbleLowFreq": 1,
+   "InnerRadius": 15,
+   "BreakableSpeed": 50,
+   "CamShakeFalloffTime": 1,
+   "RumbleHighFreq": 1
+  },
+  "Generic_Large": {
+   "CamShakeDuration": 0,
+   "CamShakeFrequency": 50,
+   "CamShakeMagnitude": 0.25,
+   "CarEffectSelf": true,
+   "CarEffectDist": 10,
+   "BreakableDist": 10,
+   "Impulse": {
+    "OuterRadius": 40,
+    "MinMassImpulse": 50,
+    "MaxMass": 1600,
+    "InnerRadius": 10,
+    "MinMass": 100,
+    "MaxMassImpulse": 20
+   },
+   "OuterRadius": 50,
+   "RumbleLowFreq": 1,
+   "InnerRadius": 15,
+   "BreakableSpeed": 50,
+   "CamShakeFalloffTime": 1,
+   "RumbleHighFreq": 1
+  },
+  "Generic_Small": {
+   "CamShakeDuration": 0,
+   "CamShakeFrequency": 50,
+   "CamShakeMagnitude": 0.15,
+   "BreakableDist": 4,
+   "Impulse": {
+    "OuterRadius": 20,
+    "MinMassImpulse": 20,
+    "MaxMass": 1600,
+    "InnerRadius": 5,
+    "MinMass": 100,
+    "MaxMassImpulse": 5
+   },
+   "OuterRadius": 30,
+   "RumbleLowFreq": 0.5,
+   "InnerRadius": 5,
+   "BreakableSpeed": 30,
+   "CamShakeFalloffTime": 0.6,
+   "RumbleHighFreq": 1
+  },
+  "IceA_Avalance": {
+   "CamShakeDuration": 0.5,
+   "CamShakeFrequency": 45,
+   "CamShakeMagnitude": 0.05,
+   "RumbleLowFreqMag": 1,
+   "OuterRadius": 400,
+   "InnerRadius": 400,
+   "CamShakeFalloffTime": 1.5,
+   "RumbleHighFreqMag": 1
+  }
+ },
+ "props": {
+  "Tiny": {},
+  "Large": {
+   "Camera Shake": {
+    "Frequency": 50,
+    "Magnitude": 0.25,
+    "Falloff Time": 0.7,
+    "Duration": 0
+   },
+   "Speed Penalty": 0.5,
+   "GamePad Vibration": 0.9,
+   "Threshold Normal": true,
+   "Threshold Speed": 50
+  }
+ },
+ "ragdolls": {
+  "Driver_Skeleton": {
+   "LinearDamping": 0.2,
+   "LinearSleepingThreshold": 0,
+   "AngularDamping": 0.95,
+   "AngularSleepingThreshold": 0,
+   "ReferenceModel": "Character/Skeleton",
+   "FluidsDensityModifier": 0.9,
+   "ConeTwistConstraints": [
+    {
+     "TwistLimit": 45,
+     "BodyA": "Torso",
+     "BodyB": "Head",
+     "Swing2Limit": 45,
+     "Pos": {
+      "Y": 0,
+      "X": 0,
+      "Z": 1.2
+     },
+     "Rot": {
+      "Y": -90,
+      "X": 0,
+      "Z": 0
+     },
+     "Swing1Limit": 45
+    },
+    {
+     "TwistLimit": 45,
+     "BodyA": "Torso",
+     "BodyB": "RightUpperLeg",
+     "Swing2Limit": 45,
+     "Pos": {
+      "Y": 0,
+      "X": 0.102,
+      "Z": 0.584
+     },
+     "Rot": {
+      "Y": 35,
+      "X": 30,
+      "Z": 40
+     },
+     "Swing1Limit": 45
+    },
+    {
+     "TwistLimit": 45,
+     "BodyA": "Torso",
+     "BodyB": "LeftUpperArm",
+     "Swing2Limit": 60,
+     "Pos": {
+      "Y": 0,
+      "X": -0.133,
+      "Z": 1.058
+     },
+     "Rot": {
+      "Y": 10,
+      "X": 0,
+      "Z": 180
+     },
+     "Swing1Limit": 60
+    }
+   ],
+   "HingeConstraints": [
+    {
+     "HighLimit": 105,
+     "BodyA": "LeftUpperLeg",
+     "BodyB": "LeftLowerLeg",
+     "Pos": {
+      "Y": 0,
+      "X": -0.167,
+      "Z": 0.344
+     },
+     "Rot": {
+      "Y": 0,
+      "X": 90,
+      "Z": 90
+     },
+     "LowLimit": 0
+    },
+    {
+     "HighLimit": 105,
+     "BodyA": "LeftUpperArm",
+     "BodyB": "LeftLowerArm",
+     "Pos": {
+      "Y": 0,
+      "X": -0.372,
+      "Z": 1.019
+     },
+     "Rot": {
+      "Y": 0,
+      "X": 0,
+      "Z": -90
+     },
+     "LowLimit": 0
+    },
+    {
+     "HighLimit": 105,
+     "BodyA": "RightUpperArm",
+     "BodyB": "RightLowerArm",
+     "Pos": {
+      "Y": 0,
+      "X": 0.372,
+      "Z": 1.019
+     },
+     "Rot": {
+      "Y": 0,
+      "X": 180,
+      "Z": -90
+     },
+     "LowLimit": 0
+    }
+   ],
+   "Bodies": [
+    {
+     "Mass": 1,
+     "FluidsDensity": 0.7,
+     "Radius": 0.17,
+     "Pos": {
+      "Y": 0,
+      "X": 0,
+      "Z": 0.85
+     },
+     "Rot": {
+      "Y": -90,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "Torso",
+     "Bone": "_Rig_Rider_root",
+     "Height": 0.3
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.3,
+     "Pos": {
+      "Y": 0.043,
+      "X": 0,
+      "Z": 1.483
+     },
+     "Rot": {
+      "Y": -90,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "Head",
+     "Bone": "_Rig_Neck",
+     "Height": 0
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.1,
+     "Pos": {
+      "Y": 0,
+      "X": -0.14,
+      "Z": 0.463
+     },
+     "Rot": {
+      "Y": 101,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "LeftUpperLeg",
+     "Bone": "_Rig_LeftUpLeg",
+     "Height": 0.15
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1.1,
+     "Radius": 0.08,
+     "Pos": {
+      "Y": 0,
+      "X": -0.191,
+      "Z": 0.197
+     },
+     "Rot": {
+      "Y": 95.6,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "LeftLowerLeg",
+     "Bone": "_Rig_LeftLeg",
+     "Height": 0.25
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.1,
+     "Pos": {
+      "Y": 0,
+      "X": 0.14,
+      "Z": 0.463
+     },
+     "Rot": {
+      "Y": 79,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "RightUpperLeg",
+     "Bone": "_Rig_RightUpLeg",
+     "Height": 0.15
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1.1,
+     "Radius": 0.08,
+     "Pos": {
+      "Y": 0,
+      "X": 0.191,
+      "Z": 0.197
+     },
+     "Rot": {
+      "Y": 84.4,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "RightLowerLeg",
+     "Bone": "_Rig_RightLeg",
+     "Height": 0.25
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.07,
+     "Pos": {
+      "Y": 0,
+      "X": -0.25,
+      "Z": 1.041
+     },
+     "Rot": {
+      "Y": 10,
+      "X": 0,
+      "Z": 180
+     },
+     "Name": "LeftUpperArm",
+     "Bone": "_Rig_LeftArm",
+     "Height": 0.2
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1.1,
+     "Radius": 0.07,
+     "Pos": {
+      "Y": 0,
+      "X": -0.539,
+      "Z": 1.008
+     },
+     "Rot": {
+      "Y": 4.5,
+      "X": 0,
+      "Z": 180
+     },
+     "Name": "LeftLowerArm",
+     "Bone": "_Rig_LeftForeArm",
+     "Height": 0.3
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.07,
+     "Pos": {
+      "Y": 0,
+      "X": 0.25,
+      "Z": 1.041
+     },
+     "Rot": {
+      "Y": 10,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "RightUpperArm",
+     "Bone": "_Rig_RightArm",
+     "Height": 0.2
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1.1,
+     "Radius": 0.07,
+     "Pos": {
+      "Y": 0,
+      "X": 0.539,
+      "Z": 1.008
+     },
+     "Rot": {
+      "Y": 4.5,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "RightLowerArm",
+     "Bone": "_Rig_RightForeArm",
+     "Height": 0.3
+    }
+   ]
+  },
+  "Driver": {
+   "SurfaceType": "Organic",
+   "LinearDamping": 0.2,
+   "LinearSleepingThreshold": 0,
+   "AngularDamping": 0.95,
+   "AngularSleepingThreshold": 0,
+   "ReferenceModel": "Character/Hula",
+   "FluidsDensityModifier": 0.9,
+   "ConeTwistConstraints": [
+    {
+     "TwistLimit": 45,
+     "BodyA": "Torso",
+     "BodyB": "Head",
+     "Swing2Limit": 45,
+     "Pos": {
+      "Y": 0,
+      "X": 0,
+      "Z": 1.2
+     },
+     "Rot": {
+      "Y": -90,
+      "X": 0,
+      "Z": 0
+     },
+     "Swing1Limit": 45
+    },
+    {
+     "TwistLimit": 45,
+     "BodyA": "Torso",
+     "BodyB": "LeftUpperLeg",
+     "Swing2Limit": 45,
+     "Pos": {
+      "Y": 0,
+      "X": -0.102,
+      "Z": 0.584
+     },
+     "Rot": {
+      "Y": 35,
+      "X": 150,
+      "Z": 140
+     },
+     "Swing1Limit": 45
+    },
+    {
+     "TwistLimit": 45,
+     "BodyA": "Torso",
+     "BodyB": "RightUpperLeg",
+     "Swing2Limit": 45,
+     "Pos": {
+      "Y": 0,
+      "X": 0.102,
+      "Z": 0.584
+     },
+     "Rot": {
+      "Y": 35,
+      "X": 30,
+      "Z": 40
+     },
+     "Swing1Limit": 45
+    },
+    {
+     "TwistLimit": 45,
+     "BodyA": "Torso",
+     "BodyB": "LeftUpperArm",
+     "Swing2Limit": 60,
+     "Pos": {
+      "Y": 0,
+      "X": -0.133,
+      "Z": 1.058
+     },
+     "Rot": {
+      "Y": 10,
+      "X": 0,
+      "Z": 180
+     },
+     "Swing1Limit": 60
+    },
+    {
+     "TwistLimit": 45,
+     "BodyA": "Torso",
+     "BodyB": "RightUpperArm",
+     "Swing2Limit": 60,
+     "Pos": {
+      "Y": 0,
+      "X": 0.133,
+      "Z": 1.058
+     },
+     "Rot": {
+      "Y": 10,
+      "X": 0,
+      "Z": 0
+     },
+     "Swing1Limit": 60
+    }
+   ],
+   "HingeConstraints": [
+    {
+     "HighLimit": 105,
+     "BodyA": "LeftUpperLeg",
+     "BodyB": "LeftLowerLeg",
+     "Pos": {
+      "Y": 0,
+      "X": -0.167,
+      "Z": 0.344
+     },
+     "Rot": {
+      "Y": 0,
+      "X": 90,
+      "Z": 90
+     },
+     "LowLimit": 0
+    },
+    {
+     "HighLimit": 105,
+     "BodyA": "RightUpperLeg",
+     "BodyB": "RightLowerLeg",
+     "Pos": {
+      "Y": 0,
+      "X": 0.167,
+      "Z": 0.344
+     },
+     "Rot": {
+      "Y": 0,
+      "X": 90,
+      "Z": 90
+     },
+     "LowLimit": 0
+    },
+    {
+     "HighLimit": 105,
+     "BodyA": "LeftUpperArm",
+     "BodyB": "LeftLowerArm",
+     "Pos": {
+      "Y": 0,
+      "X": -0.372,
+      "Z": 1.019
+     },
+     "Rot": {
+      "Y": 0,
+      "X": 0,
+      "Z": -90
+     },
+     "LowLimit": 0
+    },
+    {
+     "HighLimit": 105,
+     "BodyA": "RightUpperArm",
+     "BodyB": "RightLowerArm",
+     "Pos": {
+      "Y": 0,
+      "X": 0.372,
+      "Z": 1.019
+     },
+     "Rot": {
+      "Y": 0,
+      "X": 180,
+      "Z": -90
+     },
+     "LowLimit": 0
+    }
+   ],
+   "Bodies": [
+    {
+     "Mass": 1,
+     "FluidsDensity": 0.7,
+     "Radius": 0.17,
+     "Pos": {
+      "Y": 0,
+      "X": 0,
+      "Z": 0.85
+     },
+     "Rot": {
+      "Y": -90,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "Torso",
+     "Bone": "Hips",
+     "Height": 0.3
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.3,
+     "Pos": {
+      "Y": 0.043,
+      "X": 0,
+      "Z": 1.483
+     },
+     "Rot": {
+      "Y": -90,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "Head",
+     "Bone": "Head",
+     "Height": 0
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.1,
+     "Pos": {
+      "Y": 0,
+      "X": -0.14,
+      "Z": 0.463
+     },
+     "Rot": {
+      "Y": 101,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "LeftUpperLeg",
+     "Bone": "L_Leg",
+     "Height": 0.15
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1.1,
+     "Radius": 0.08,
+     "Pos": {
+      "Y": 0,
+      "X": -0.191,
+      "Z": 0.197
+     },
+     "Rot": {
+      "Y": 95.6,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "LeftLowerLeg",
+     "Bone": "L_Knee",
+     "Height": 0.25
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.1,
+     "Pos": {
+      "Y": 0,
+      "X": 0.14,
+      "Z": 0.463
+     },
+     "Rot": {
+      "Y": 79,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "RightUpperLeg",
+     "Bone": "R_Leg",
+     "Height": 0.15
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1.1,
+     "Radius": 0.08,
+     "Pos": {
+      "Y": 0,
+      "X": 0.191,
+      "Z": 0.197
+     },
+     "Rot": {
+      "Y": 84.4,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "RightLowerLeg",
+     "Bone": "R_Knee",
+     "Height": 0.25
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.07,
+     "Pos": {
+      "Y": 0,
+      "X": -0.25,
+      "Z": 1.041
+     },
+     "Rot": {
+      "Y": 10,
+      "X": 0,
+      "Z": 180
+     },
+     "Name": "LeftUpperArm",
+     "Bone": "L_Shoulder",
+     "Height": 0.2
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1.1,
+     "Radius": 0.07,
+     "Pos": {
+      "Y": 0,
+      "X": -0.539,
+      "Z": 1.008
+     },
+     "Rot": {
+      "Y": 4.5,
+      "X": 0,
+      "Z": 180
+     },
+     "Name": "LeftLowerArm",
+     "Bone": "L_Elbow",
+     "Height": 0.3
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1,
+     "Radius": 0.07,
+     "Pos": {
+      "Y": 0,
+      "X": 0.25,
+      "Z": 1.041
+     },
+     "Rot": {
+      "Y": 10,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "RightUpperArm",
+     "Bone": "R_Shoulder",
+     "Height": 0.2
+    },
+    {
+     "Mass": 1,
+     "FluidsDensity": 1.1,
+     "Radius": 0.07,
+     "Pos": {
+      "Y": 0,
+      "X": 0.539,
+      "Z": 1.008
+     },
+     "Rot": {
+      "Y": 4.5,
+      "X": 0,
+      "Z": 0
+     },
+     "Name": "RightLowerArm",
+     "Bone": "R_Elbow",
+     "Height": 0.3
+    }
+   ]
+  },
+  "PowerUp_RemoteControl": {
+   "SurfaceType": "<none>",
+   "LinearDamping": 0.2,
+   "LinearSleepingThreshold": 0,
+   "AngularDamping": 0.95,
+   "AngularSleepingThreshold": 0,
+   "ReferenceModel": "Powerup/RemoteControl",
+   "Point2PointConstraints": [],
+   "FluidsDensityModifier": 0.9,
+   "ConeTwistConstraints": [
+    {
+     "TwistLimit": 0,
+     "BodyA": "Root",
+     "BodyB": "antenna1",
+     "Swing2Limit": 7,
+     "Pos": {
+      "Y": null,
+      "X": null,
+      "Z": 0.17
+     },
+     "Rot": {
+      "Y": 90,
+      "X": null,
+      "Z": null
+     },
+     "Swing1Limit": 7
+    },
+    {
+     "TwistLimit": 0,
+     "BodyA": "antenna1",
+     "BodyB": "antenna2",
+     "Swing2Limit": 7,
+     "Pos": {
+      "Y": null,
+      "X": null,
+      "Z": 0.47
+     },
+     "Rot": {
+      "Y": 90,
+      "X": null,
+      "Z": null
+     },
+     "Swing1Limit": 7
+    },
+    {
+     "TwistLimit": 0,
+     "BodyA": "antenna2",
+     "BodyB": "antenna3",
+     "Swing2Limit": 7,
+     "Pos": {
+      "Y": null,
+      "X": null,
+      "Z": 0.78
+     },
+     "Rot": {
+      "Y": 90,
+      "X": null,
+      "Z": null
+     },
+     "Swing1Limit": 7
+    }
+   ],
+   "Bodies": [
+    {
+     "Mass": 5,
+     "Radius": 0.03,
+     "Pos": {
+      "Y": 0,
+      "X": null,
+      "Z": 0.1
+     },
+     "Rot": {
+      "Y": 90,
+      "X": 0,
+      "Z": null
+     },
+     "Name": "Root",
+     "Bone": "root",
+     "Height": 0.2
+    },
+    {
+     "Mass": 1,
+     "Radius": 0.03,
+     "Pos": {
+      "Y": null,
+      "X": null,
+      "Z": 0.35
+     },
+     "Rot": {
+      "Y": 90,
+      "X": null,
+      "Z": null
+     },
+     "Name": "antenna1",
+     "Bone": "joint2",
+     "Height": 0.25
+    },
+    {
+     "Mass": 1,
+     "Radius": 0.03,
+     "Pos": {
+      "Y": null,
+      "X": null,
+      "Z": 0.64
+     },
+     "Rot": {
+      "Y": 90,
+      "X": null,
+      "Z": null
+     },
+     "Name": "antenna2",
+     "Bone": "joint3",
+     "Height": 0.28
+    },
+    {
+     "Mass": 1,
+     "Radius": 0.03,
+     "Pos": {
+      "Y": null,
+      "X": null,
+      "Z": 0.9
+     },
+     "Rot": {
+      "Y": 90,
+      "X": null,
+      "Z": null
+     },
+     "Name": "antenna3",
+     "Bone": "joint4",
+     "Height": 0.2
+    }
+   ]
+  },
+  "PowerUp_BallChain": {
+   "SurfaceType": "Metal",
+   "LinearDamping": 0.2,
+   "LinearSleepingThreshold": 0,
+   "AngularDamping": 0.95,
+   "AngularSleepingThreshold": 0,
+   "ReferenceModel": "Powerup/BallChain",
+   "Point2PointConstraints": [
+    {
+     "BodyA": "Chain1",
+     "BodyB": "Chain2",
+     "Pos": {
+      "Y": -0.5,
+      "X": null,
+      "Z": 0.1
+     }
+    },
+    {
+     "BodyA": "Root",
+     "BodyB": "Chain1",
+     "Pos": {
+      "Y": -0.05,
+      "X": null,
+      "Z": null
+     }
+    },
+    {
+     "BodyA": "Chain2",
+     "BodyB": "Chain3",
+     "Pos": {
+      "Y": -1.25,
+      "X": null,
+      "Z": 0.4
+     }
+    },
+    {
+     "BodyA": "Chain3",
+     "BodyB": "Chain4",
+     "Pos": {
+      "Y": -1.45,
+      "X": null,
+      "Z": 1.2
+     }
+    },
+    {
+     "BodyA": "Chain4",
+     "BodyB": "Ball",
+     "Pos": {
+      "Y": -0.95,
+      "X": null,
+      "Z": 1.9
+     }
+    }
+   ],
+   "FluidsDensityModifier": 0.9,
+   "ConeTwistConstraints": [],
+   "Bodies": [
+    {
+     "Mass": 50,
+     "Radius": 0.2,
+     "Pos": {
+      "Y": 0.2,
+      "X": 0,
+      "Z": null
+     },
+     "Rot": {
+      "Y": 0,
+      "X": 0,
+      "Z": 90
+     },
+     "Name": "Root",
+     "Bone": "root",
+     "Height": 0.35
+    },
+    {
+     "Mass": 50,
+     "Radius": 0.2,
+     "Pos": {
+      "Y": -0.27,
+      "X": null,
+      "Z": 0.05
+     },
+     "Rot": {
+      "Y": 10,
+      "X": null,
+      "Z": 90
+     },
+     "Name": "Chain1",
+     "Bone": "joint2",
+     "Height": 0.2
+    },
+    {
+     "Mass": 50,
+     "Radius": 0.2,
+     "Pos": {
+      "Y": -0.8,
+      "X": null,
+      "Z": 0.2
+     },
+     "Rot": {
+      "Y": 20,
+      "X": null,
+      "Z": 90
+     },
+     "Name": "Chain2",
+     "Bone": "joint3",
+     "Height": 0.6
+    },
+    {
+     "Mass": 500,
+     "Radius": 1,
+     "Pos": {
+      "Y": -0.15,
+      "X": null,
+      "Z": 2.3
+     },
+     "Rot": {
+      "Y": null,
+      "X": null,
+      "Z": 0
+     },
+     "Name": "Ball",
+     "Bone": "joint6",
+     "Height": 0
+    },
+    {
+     "Mass": 50,
+     "Radius": 0.2,
+     "Pos": {
+      "Y": -1.35,
+      "X": null,
+      "Z": 0.8
+     },
+     "Rot": {
+      "Y": 75,
+      "X": null,
+      "Z": 90
+     },
+     "Name": "Chain3",
+     "Bone": "joint4",
+     "Height": 0.6
+    },
+    {
+     "Mass": 50,
+     "Radius": 0.2,
+     "Pos": {
+      "Y": -1.2,
+      "X": null,
+      "Z": 1.65
+     },
+     "Rot": {
+      "Y": -50,
+      "X": null,
+      "Z": 90
+     },
+     "Name": "Chain4",
+     "Bone": "joint5",
+     "Height": 0.9
+    }
+   ]
+  }
+ },
+ "driverRagdoll": {
+  "Splash Pfx": "Car/Ragdoll",
+  "Camera Target": "Pelvis",
+  "Type": "Driver"
+ },
+ "ai": {
+  "personality": {
+   "BehaviorWeights": [
+    {
+     "PowerUpThrow": 1.0
+    },
+    {
+     "PowerUpSeek": 1.2
+    },
+    {
+     "PowerUpDropped": 1.0
+    },
+    {
+     "PowerUpShield": 1.1
+    },
+    {
+     "PowerUpToughness": 1.4
+    },
+    {
+     "PowerUpGlobal": 1.3
+    },
+    {
+     "PowerUpLongShot": 1.2
+    },
+    {
+     "SpikedTires": 1.3
+    },
+    {
+     "Boost": 1.4
+    },
+    {
+     "PowerSlide": 1.1
+    }
+   ],
+   "RaceScript": {
+    "Mid": {
+     "DesiredCarPack": "Ahead",
+     "Performance": {
+      "Handling": 1.5,
+      "Acceleration": 1.3
+     }
+    },
+    "Late": {
+     "DesiredCarPack": "Ahead",
+     "Performance": {
+      "Handling": 1.5,
+      "Acceleration": 1.4
+     }
+    },
+    "Early": {
+     "DesiredCarPack": "Near",
+     "Performance": {
+      "Handling": 1.5,
+      "Acceleration": 1.2
+     }
+    }
+   },
+   "AbilityFrequency": 10,
+   "SpikesFrequency": 15,
+   "AirSteeringSpeedOverride": 270.0,
+   "ThrottleDownFrequency": 10.0,
+   "PowerslideBendiness": 1.2,
+   "SpikesBendiness": 1.2,
+   "PowerslideFrequency": 5,
+   "MaximumLead": 0,
+   "BoostBendiness": 1.0,
+   "AirSteerMultiplier": 1.0,
+   "ThrottleDownBendiness": 1.4,
+   "BoostFrequency": 10,
+   "Performance": {
+    "Toughness": 2.0,
+    "Handling": 1.0,
+    "TopSpeed": 1.0,
+    "Acceleration": 1.0
+   },
+   "BossPowerUpFrequency": 15,
+   "Avoidance": 1.0,
+   "Aggro": 1.0,
+   "ReactionTime": 0.5
+  },
+  "skill": 2,
+  "GroupSeparationDistance": 50,
+  "DeathBatFrequency": 30,
+  "MidRaceCutoffPercent": 70,
+  "EarlyRaceCutoffPercent": 30
+ },
+ "hud": {
+  "slot": {
+   "x": 1000,
+   "y": 188,
+   "anchor": [
+    "right",
+    "top"
+   ],
+   "ratio": [
+    1,
+    0.5
+   ],
+   "imageRect": [
+    -70,
+    -70,
+    140,
+    140
+   ],
+   "infoRect": [
+    -40,
+    -40,
+    0,
+    0
+   ],
+   "infoFont": "HUD_Powerup",
+   "frameRect": [
+    -65,
+    -65,
+    130,
+    130
+   ],
+   "frame": "ui/hud/powerup_frame.png",
+   "springCoeff": 65.0,
+   "dampingCoeff": 5.0,
+   "fadeOutScale": 2.0,
+   "fadeOutTime": 0.5
+  },
+  "ability": {
+   "x": 80,
+   "y": 188,
+   "anchor": [
+    "left",
+    "top"
+   ],
+   "ratio": [
+    1,
+    0.5
+   ],
+   "driverRect": [
+    -65,
+    -65,
+    130,
+    130
+   ],
+   "frameRect": [
+    -65,
+    -65,
+    130,
+    130
+   ],
+   "frame": "ui/hud/ability_frame.png",
+   "innerRadius": 49,
+   "outerRadius": 62,
+   "backColor": [
+    20,
+    24,
+    30,
+    200
+   ],
+   "fillColor": [
+    26,
+    145,
+    255,
+    255
+   ],
+   "alertPfx": "UI/CharacterAbilityAlert"
+  },
+  "hit": {
+   "x": 540,
+   "y": 640,
+   "driverRect": [
+    -130,
+    -50,
+    100,
+    100
+   ],
+   "effectRect": [
+    30,
+    -50,
+    100,
+    100
+   ],
+   "arrowRect": [
+    -20,
+    -20,
+    40,
+    40
+   ],
+   "arrow": "ui/hud/arrow_hit.png"
+  }
+ },
+ "carPfx": {
+  "powerSlide": "Car/PowerSlide",
+  "spray": "Car/Spray",
+  "backFireMaxDuration": 0.5,
+  "bigSplash": "Car/BigSplash",
+  "lavaSplash": "Car/LavaSplash",
+  "ragdollSplash": "Car/Ragdoll",
+  "wheelSplash": "Car/WheelSplash/Big",
+  "wheelDrive": {
+   "Mud": "Car/WheelDrive/Dirt",
+   "Sand": "Car/WheelDrive/Sand",
+   "Snow": "Car/WheelDrive/Snow",
+   "Grass": "Car/WheelDrive/Dirt",
+   "Dirt": "Car/WheelDrive/Dirt"
+  },
+  "wheelSlide": {
+   "Mud": "Car/WheelSlide/Dirt",
+   "Organic": "Car/WheelSlide/Dirt",
+   "Sand": "Car/WheelSlide/Sand",
+   "Moss": "Car/WheelSlide/Dirt",
+   "Ice": "Car/WheelSlide/Ice",
+   "Concrete": "Car/WheelSlide/Rock",
+   "Snow": "Car/WheelSlide/Snow",
+   "Glass": "Car/WheelSlide/Rock",
+   "Rock": "Car/WheelSlide/Rock",
+   "Plastic": "Car/WheelSlide/Dirt",
+   "Grass": "Car/WheelSlide/Dirt",
+   "Dirt": "Car/WheelSlide/Dirt",
+   "Metal": "Car/WheelSlide/Rock"
+  },
+  "cars": {
+   "Rally": {
+    "BackFireBlue": "Car/BackfireBlue/RallyD",
+    "BackFire": "Car/Backfire/RallyD"
+   },
+   "Hearse": {
+    "BackFireBlue": "Car/BackfireBlue/HearseD",
+    "BackFire": "Car/Backfire/HearseD"
+   },
+   "MonsterTruck": {
+    "BackFireBlue": "Car/BackfireBlue/MonsterTruckC",
+    "BackFire": "Car/Backfire/MonsterTruckC"
+   },
+   "Buggy": {
+    "BackFireBlue": "Car/BackfireBlue/BuggyD",
+    "BackFire": "Car/Backfire/BuggyD"
+   },
+   "Moon": {
+    "BackFireBlue": "Car/BackfireBlue/MoonD",
+    "BackFire": "Car/Backfire/MoonD"
+   },
+   "Dune": {
+    "BackFireBlue": "Car/BackfireBlue/DuneD",
+    "BackFire": "Car/Backfire/DuneD"
+   },
+   "PickupTruck": {
+    "BackFireBlue": "Car/BackfireBlue/PickupTruckD",
+    "BackFire": "Car/Backfire/PickupTruckD"
+   },
+   "Supercar": {
+    "BackFireBlue": "Car/BackfireBlue/SupercarD",
+    "BackFire": "Car/Backfire/SupercarD"
+   },
+   "Muscle": {
+    "BackFireBlue": "Car/BackfireBlue/MuscleD",
+    "BackFire": "Car/Backfire/MuscleD"
+   },
+   "Formula": {
+    "BackFireBlue": "Car/BackfireBlue/FormulaA",
+    "BackFire": "Car/Backfire/FormulaA"
+   },
+   "Euro": {
+    "BackFireBlue": "Car/BackfireBlue/EuroD",
+    "BackFire": "Car/Backfire/EuroD"
+   }
+  }
+ },
+ "models": {
+  "Car/Supercar/Supercar_D_Electricity": "powerups/models/Car_Supercar_Supercar_D_Electricity.glb",
+  "CharacterAbility/BeachBall": "powerups/models/CharacterAbility_BeachBall.glb",
+  "CharacterAbility/Carrot": "powerups/models/CharacterAbility_Carrot.glb",
+  "CharacterAbility/Disco": "powerups/models/CharacterAbility_Disco.glb",
+  "CharacterAbility/Roller_Glove": "powerups/models/CharacterAbility_Roller_Glove.glb",
+  "CharacterAbility/Tribal_Mask": "powerups/models/CharacterAbility_Tribal_Mask.glb",
+  "Level/IceB/CalvingB": "powerups/models/Level_IceB_CalvingB.glb",
+  "Level/IceB/CalvingC": "powerups/models/Level_IceB_CalvingC.glb",
+  "NPC/Chicken_Crate": "powerups/models/NPC_Chicken_Crate.glb",
+  "NPC/Chicken_Crate_broken": "powerups/models/NPC_Chicken_Crate_broken.glb",
+  "NPC/Deathbat_static": "powerups/models/NPC_Deathbat_static.glb",
+  "Pfx/EngineFlame": "powerups/models/Pfx_EngineFlame.glb",
+  "Pfx/EngineFlame_moon": "powerups/models/Pfx_EngineFlame_moon.glb",
+  "Powerup/BallChain": "powerups/models/Powerup_BallChain.glb",
+  "Powerup/BasicShield": "powerups/models/Powerup_BasicShield.glb",
+  "Powerup/Bubble": "powerups/models/Powerup_Bubble.glb",
+  "Powerup/ChickenCrate_Chicken": "powerups/models/Powerup_ChickenCrate_Chicken.glb",
+  "Powerup/Electron": "powerups/models/Powerup_Electron.glb",
+  "Powerup/Fireball": "powerups/models/Powerup_Fireball.glb",
+  "Powerup/Firework_Missile": "powerups/models/Powerup_Firework_Missile.glb",
+  "Powerup/FreezeRay_Cube": "powerups/models/Powerup_FreezeRay_Cube.glb",
+  "Powerup/FreezeRay_Cube_broken": "powerups/models/Powerup_FreezeRay_Cube_broken.glb",
+  "Powerup/Homing_Missile": "powerups/models/Powerup_Homing_Missile.glb",
+  "Powerup/Hydra_Head": "powerups/models/Powerup_Hydra_Head.glb",
+  "Powerup/MysteryCrate": "powerups/models/Powerup_MysteryCrate.glb",
+  "Powerup/MysteryCrate_broken": "powerups/models/Powerup_MysteryCrate_broken.glb",
+  "Powerup/NitroCar_TNT": "powerups/models/Powerup_NitroCar_TNT.glb",
+  "Powerup/PoliceChase": "powerups/models/Powerup_PoliceChase.glb",
+  "Powerup/PoliceChase_spin": "powerups/models/Powerup_PoliceChase_spin.glb",
+  "Powerup/RemoteControl": "powerups/models/Powerup_RemoteControl.glb",
+  "Powerup/Scattershot": "powerups/models/Powerup_Scattershot.glb",
+  "Powerup/Spring": "powerups/models/Powerup_Spring.glb",
+  "Powerup/Tornado_Cone": "powerups/models/Powerup_Tornado_Cone.glb",
+  "Powerup/Tornado_Ring": "powerups/models/Powerup_Tornado_Ring.glb",
+  "Powerup/Toughness_FX": "powerups/models/Powerup_Toughness_FX.glb",
+  "Powerup/Toughness_horns": "powerups/models/Powerup_Toughness_horns.glb"
+ },
+ "sounds": {
+  "CharacterAbility/Alien_Fail": {
+   "file": "sounds/powerups/CharacterAbility_Alien_Fail",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 0.408
+  },
+  "CharacterAbility/Alien_Success": {
+   "file": "sounds/powerups/CharacterAbility_Alien_Success",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 1.62
+  },
+  "CharacterAbility/Alien_Teleport": {
+   "file": "sounds/powerups/CharacterAbility_Alien_Teleport",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 4.879
+  },
+  "CharacterAbility/BeachBro_BallDrop": {
+   "file": "sounds/powerups/CharacterAbility_BeachBro_BallDrop",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 0.381
+  },
+  "CharacterAbility/Bunny_Shoot": {
+   "file": "sounds/powerups/CharacterAbility_Bunny_Shoot",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 0.509
+  },
+  "CharacterAbility/Disco_Impact": {
+   "file": "sounds/powerups/CharacterAbility_Disco_Impact",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 5.0,
+   "maxDistance": 10.0,
+   "seconds": 2.711
+  },
+  "CharacterAbility/Disco_Loop": {
+   "file": "sounds/powerups/CharacterAbility_Disco_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 200.0,
+   "seconds": 5.5
+  },
+  "CharacterAbility/Hula_ImpactLoop": {
+   "file": "sounds/powerups/CharacterAbility_Hula_ImpactLoop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 5.0,
+   "maxDistance": 10.0,
+   "seconds": 5.5
+  },
+  "CharacterAbility/Hula_Loop": {
+   "file": "sounds/powerups/CharacterAbility_Hula_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 200.0,
+   "seconds": 5.5
+  },
+  "CharacterAbility/Lucha_Impact": {
+   "file": "sounds/powerups/CharacterAbility_Lucha_Impact",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 0.511
+  },
+  "CharacterAbility/Lucha_Loop": {
+   "file": "sounds/powerups/CharacterAbility_Lucha_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 5.5
+  },
+  "CharacterAbility/Lucha_Start": {
+   "file": "sounds/powerups/CharacterAbility_Lucha_Start",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 200.0,
+   "seconds": 3.706
+  },
+  "CharacterAbility/Rad_Loop": {
+   "file": "sounds/powerups/CharacterAbility_Rad_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 5.5
+  },
+  "CharacterAbility/Roller_Fire": {
+   "file": "sounds/powerups/CharacterAbility_Roller_Fire",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 100.0,
+   "seconds": 1.438
+  },
+  "CharacterAbility/Roller_Impact": {
+   "file": "sounds/powerups/CharacterAbility_Roller_Impact",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 0.921
+  },
+  "CharacterAbility/Roller_Loop": {
+   "file": "sounds/powerups/CharacterAbility_Roller_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 100.0,
+   "seconds": 5.5
+  },
+  "CharacterAbility/Skeleton_Invisibility": {
+   "file": "sounds/powerups/CharacterAbility_Skeleton_Invisibility",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 3.241
+  },
+  "CharacterAbility/Tribal_Loop": {
+   "file": "sounds/powerups/CharacterAbility_Tribal_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 200.0,
+   "seconds": 5.5
+  },
+  "Environment/Break_Chicken": {
+   "file": "sounds/powerups/Environment_Break_Chicken",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 1.094
+  },
+  "Environment/Break_ChickenCrate": {
+   "file": "sounds/powerups/Environment_Break_ChickenCrate",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 1.775
+  },
+  "Environment/Break_Organic": {
+   "file": "sounds/powerups/Environment_Break_Organic",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 80.0,
+   "seconds": 0.778
+  },
+  "Environment/Break_Police_Car": {
+   "file": "sounds/powerups/Environment_Break_Police_Car",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 1.58
+  },
+  "Environment/Break_Snow_Big": {
+   "file": "sounds/powerups/Environment_Break_Snow_Big",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 0.847
+  },
+  "Environment/Break_Snow_Small": {
+   "file": "sounds/powerups/Environment_Break_Snow_Small",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 1.226
+  },
+  "Environment/Break_Stone": {
+   "file": "sounds/powerups/Environment_Break_Stone",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 2.381
+  },
+  "Environment/Break_Wood_Big": {
+   "file": "sounds/powerups/Environment_Break_Wood_Big",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 1.581
+  },
+  "Environment/Break_Wood_Huge": {
+   "file": "sounds/powerups/Environment_Break_Wood_Huge",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 1.58
+  },
+  "Environment/Break_Wood_Small": {
+   "file": "sounds/powerups/Environment_Break_Wood_Small",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 0.94
+  },
+  "Environment/Earthquake": {
+   "file": "sounds/powerups/Environment_Earthquake",
+   "loop": false,
+   "is3D": false,
+   "minDistance": 1.0,
+   "maxDistance": 20.0,
+   "seconds": 4.402
+  },
+  "Environment/Fire_Medium": {
+   "file": "sounds/powerups/Environment_Fire_Medium",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 15.0,
+   "maxDistance": 90.0,
+   "seconds": 5.5
+  },
+  "Environment/Temple_GateOpen": {
+   "file": "sounds/powerups/Environment_Temple_GateOpen",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 60.0,
+   "maxDistance": 200.0,
+   "seconds": 3.159
+  },
+  "Environment/Temple_StatueHit": {
+   "file": "sounds/powerups/Environment_Temple_StatueHit",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 80.0,
+   "seconds": 5.464
+  },
+  "NPC/DeathBat_Hit": {
+   "file": "sounds/powerups/NPC_DeathBat_Hit",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 200.0,
+   "seconds": 1.558
+  },
+  "NPC/DeathBat_Shriek": {
+   "file": "sounds/powerups/NPC_DeathBat_Shriek",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 40.0,
+   "maxDistance": 150.0,
+   "seconds": 1.419
+  },
+  "NPC/LavaMonster_Hit": {
+   "file": "sounds/powerups/NPC_LavaMonster_Hit",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 40.0,
+   "maxDistance": 150.0,
+   "seconds": 1.092
+  },
+  "NPC/Penguin_Hit": {
+   "file": "sounds/powerups/NPC_Penguin_Hit",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 75.0,
+   "seconds": 0.202
+  },
+  "NPC/Seagull_Hit": {
+   "file": "sounds/powerups/NPC_Seagull_Hit",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 75.0,
+   "seconds": 0.515
+  },
+  "NPC/Skeleton_Hit": {
+   "file": "sounds/powerups/NPC_Skeleton_Hit",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 100.0,
+   "seconds": 0.815
+  },
+  "NPC/Yeti_Hit": {
+   "file": "sounds/powerups/NPC_Yeti_Hit",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 40.0,
+   "maxDistance": 150.0,
+   "seconds": 0.682
+  },
+  "PowerUps/BallChain": {
+   "file": "sounds/powerups/PowerUps_BallChain",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 5.5
+  },
+  "PowerUps/Boost": {
+   "file": "sounds/powerups/PowerUps_Boost",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 3.056
+  },
+  "PowerUps/CoinMagnet": {
+   "file": "sounds/powerups/PowerUps_CoinMagnet",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 5.5
+  },
+  "PowerUps/Confusion": {
+   "file": "sounds/powerups/PowerUps_Confusion",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 5.5
+  },
+  "PowerUps/DeathBat_Skim": {
+   "file": "sounds/powerups/PowerUps_DeathBat_Skim",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 1.38
+  },
+  "PowerUps/DeathBat_action": {
+   "file": "sounds/powerups/PowerUps_DeathBat_action",
+   "loop": false,
+   "is3D": false,
+   "minDistance": 1.0,
+   "maxDistance": 20.0,
+   "seconds": 1.215
+  },
+  "PowerUps/DeathBat_end": {
+   "file": "sounds/powerups/PowerUps_DeathBat_end",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 15.0,
+   "maxDistance": 150.0,
+   "seconds": 2.72
+  },
+  "PowerUps/DeathBat_loop": {
+   "file": "sounds/powerups/PowerUps_DeathBat_loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 250.0,
+   "seconds": 5.5
+  },
+  "PowerUps/EarthStrike_Fire": {
+   "file": "sounds/powerups/PowerUps_EarthStrike_Fire",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 120.0,
+   "seconds": 2.388
+  },
+  "PowerUps/EarthStrike_Impact": {
+   "file": "sounds/powerups/PowerUps_EarthStrike_Impact",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 120.0,
+   "seconds": 1.982
+  },
+  "PowerUps/Fireball_Fire": {
+   "file": "sounds/powerups/PowerUps_Fireball_Fire",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 1.046
+  },
+  "PowerUps/Fireball_Impact": {
+   "file": "sounds/powerups/PowerUps_Fireball_Impact",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 15.0,
+   "maxDistance": 170.0,
+   "seconds": 2.293
+  },
+  "PowerUps/Fireball_Loop": {
+   "file": "sounds/powerups/PowerUps_Fireball_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 5.5
+  },
+  "PowerUps/Firework_end": {
+   "file": "sounds/powerups/PowerUps_Firework_end",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 15.0,
+   "maxDistance": 170.0,
+   "seconds": 1.461
+  },
+  "PowerUps/Firework_loop": {
+   "file": "sounds/powerups/PowerUps_Firework_loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 5.5
+  },
+  "PowerUps/Firework_start": {
+   "file": "sounds/powerups/PowerUps_Firework_start",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 1.482
+  },
+  "PowerUps/FreezeRay_Effect": {
+   "file": "sounds/powerups/PowerUps_FreezeRay_Effect",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 50.0,
+   "seconds": 3.455
+  },
+  "PowerUps/FreezeRay_Fire": {
+   "file": "sounds/powerups/PowerUps_FreezeRay_Fire",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 150.0,
+   "seconds": 1.05
+  },
+  "PowerUps/FreezeRay_Impact": {
+   "file": "sounds/powerups/PowerUps_FreezeRay_Impact",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 150.0,
+   "seconds": 1.041
+  },
+  "PowerUps/FreezeRay_Loop": {
+   "file": "sounds/powerups/PowerUps_FreezeRay_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 150.0,
+   "seconds": 5.5
+  },
+  "PowerUps/FreezeRay_Shatter": {
+   "file": "sounds/powerups/PowerUps_FreezeRay_Shatter",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 50.0,
+   "seconds": 1.762
+  },
+  "PowerUps/Homing_End": {
+   "file": "sounds/powerups/PowerUps_Homing_End",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 15.0,
+   "maxDistance": 170.0,
+   "seconds": 1.307
+  },
+  "PowerUps/Homing_Loop": {
+   "file": "sounds/powerups/PowerUps_Homing_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 5.5
+  },
+  "PowerUps/Homing_Start": {
+   "file": "sounds/powerups/PowerUps_Homing_Start",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 30.0,
+   "maxDistance": 150.0,
+   "seconds": 1.668
+  },
+  "PowerUps/Hydra_Impact": {
+   "file": "sounds/powerups/PowerUps_Hydra_Impact",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 1.792
+  },
+  "PowerUps/Hydra_Loop": {
+   "file": "sounds/powerups/PowerUps_Hydra_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 5.5
+  },
+  "PowerUps/Lightning": {
+   "file": "sounds/powerups/PowerUps_Lightning",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 150.0,
+   "seconds": 2.157
+  },
+  "PowerUps/LowGravity": {
+   "file": "sounds/powerups/PowerUps_LowGravity",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 5.5
+  },
+  "PowerUps/NitroCar": {
+   "file": "sounds/powerups/PowerUps_NitroCar",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 5.5
+  },
+  "PowerUps/OilSlick": {
+   "file": "sounds/powerups/PowerUps_OilSlick",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 50.0,
+   "seconds": 0.557
+  },
+  "PowerUps/PowerupActivate": {
+   "file": "sounds/powerups/PowerUps_PowerupActivate",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 1.098
+  },
+  "PowerUps/RemoteControl_EffectStart": {
+   "file": "sounds/powerups/PowerUps_RemoteControl_EffectStart",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 2.173
+  },
+  "PowerUps/RemoteControl_Loop": {
+   "file": "sounds/powerups/PowerUps_RemoteControl_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 160.0,
+   "seconds": 5.5
+  },
+  "PowerUps/Ricochet": {
+   "file": "sounds/powerups/PowerUps_Ricochet",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 100.0,
+   "seconds": 1.052
+  },
+  "PowerUps/Spring": {
+   "file": "sounds/powerups/PowerUps_Spring",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 150.0,
+   "seconds": 1.024
+  },
+  "PowerUps/Tornado_Impact": {
+   "file": "sounds/powerups/PowerUps_Tornado_Impact",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 120.0,
+   "seconds": 1.5
+  },
+  "PowerUps/Tornado_Looping": {
+   "file": "sounds/powerups/PowerUps_Tornado_Looping",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 120.0,
+   "seconds": 5.5
+  },
+  "PowerUps/Tornado_Start": {
+   "file": "sounds/powerups/PowerUps_Tornado_Start",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 50.0,
+   "maxDistance": 120.0,
+   "seconds": 1.858
+  },
+  "PowerUps/Tough_Activate": {
+   "file": "sounds/powerups/PowerUps_Tough_Activate",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 120.0,
+   "seconds": 1.879
+  },
+  "PowerUps/Tough_Loop": {
+   "file": "sounds/powerups/PowerUps_Tough_Loop",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 20.0,
+   "maxDistance": 50.0,
+   "seconds": 5.5
+  },
+  "Vehicles/Siren": {
+   "file": "sounds/powerups/Vehicles_Siren",
+   "loop": true,
+   "is3D": true,
+   "minDistance": 75.0,
+   "maxDistance": 150.0,
+   "seconds": 5.5
+  },
+  "Water/Splash": {
+   "file": "sounds/powerups/Water_Splash",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 10.0,
+   "maxDistance": 50.0,
+   "seconds": 2.516
+  },
+  "NPC/Alligator_Hit": {
+   "file": "sounds/powerups/NPC_Alligator_Hit",
+   "loop": false,
+   "is3D": true,
+   "minDistance": 25.0,
+   "maxDistance": 100.0,
+   "seconds": 0.975
+  }
+ }
+}

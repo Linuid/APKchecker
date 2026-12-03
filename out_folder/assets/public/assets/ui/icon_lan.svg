@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300">
+  <!-- LAN Multiplayer's icon (this remake's own, drawn like the menu's icons): two phones on a beach
+       race, leaning apart, with the Wi-Fi between them. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fc8ff"/>
+      <stop offset="1" stop-color="#bff0ff"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a6470"/>
+      <stop offset=".35" stop-color="#3b434d"/>
+      <stop offset="1" stop-color="#2a3038"/>
+    </linearGradient>
+    <g id="phone">
+      <rect x="-58" y="-95" width="116" height="190" rx="22" fill="url(#body)" stroke="#161616" stroke-width="9"/>
+      <rect x="-52" y="-89" width="10" height="150" rx="5" fill="#7d8894" opacity=".7"/>
+      <clipPath id="screen"><rect x="-44" y="-74" width="88" height="140" rx="8"/></clipPath>
+      <g clip-path="url(#screen)">
+        <rect x="-44" y="-74" width="88" height="140" fill="url(#sky)"/>
+        <path d="M-44 6 Q-10 -4 44 4 V24 H-44 Z" fill="#2aa6d8"/>
+        <path d="M-44 22 Q0 12 44 20 V66 H-44 Z" fill="#f4c56e"/>
+        <path d="M-44 40 Q-4 30 44 44" fill="none" stroke="#e2a94f" stroke-width="5"/>
+        <path d="M14 -52 q8 -12 18 0 q10 -4 12 8 h-34 q-2 -8 4 -8 z" fill="#fff" opacity=".9"/>
+        <g transform="translate(-6 34)">
+          <path d="M-22 6 q2 -14 14 -16 h16 q12 2 16 16 z" fill="#e8322b" stroke="#161616" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="-12" cy="8" r="6" fill="#2b2b2b" stroke="#161616" stroke-width="3"/>
+          <circle cx="12" cy="8" r="6" fill="#2b2b2b" stroke="#161616" stroke-width="3"/>
+          <path d="M-6 -6 h10 l4 8 h-18 z" fill="#bfefff"/>
+        </g>
+        <path d="M-44 -74 L-10 -74 L-44 -20 Z" fill="#fff" opacity=".25"/>
+      </g>
+      <rect x="-44" y="-74" width="88" height="140" rx="8" fill="none" stroke="#161616" stroke-width="5"/>
+      <circle cx="0" cy="80" r="7" fill="#20262d" stroke="#161616" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <use href="#phone" transform="translate(98 184) rotate(-14)"/>
+  <use href="#phone" transform="translate(342 184) rotate(14)"/>
+
+  <!-- the Wi-Fi: its arcs and dot, outlined, then filled -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#161616" stroke-width="34">
+      <path d="M191.7 171.7 A40 40 0 0 1 248.3 171.7"/>
+      <path d="M167.7 147.7 A74 74 0 0 1 272.3 147.7"/>
+      <path d="M143.6 123.6 A108 108 0 0 1 296.4 123.6"/>
+    </g>
+    <g stroke="#ffc928" stroke-width="20">
+      <path d="M191.7 171.7 A40 40 0 0 1 248.3 171.7"/>
+      <path d="M167.7 147.7 A74 74 0 0 1 272.3 147.7"/>
+      <path d="M143.6 123.6 A108 108 0 0 1 296.4 123.6"/>
+    </g>
+    <g stroke="#fff2b0" stroke-width="6" opacity=".9">
+      <path d="M191.7 171.7 A40 40 0 0 1 209.6 161.4"/>
+      <path d="M167.7 147.7 A74 74 0 0 1 200.8 128.5"/>
+      <path d="M143.6 123.6 A108 108 0 0 1 192 95.7"/>
+    </g>
+  </g>
+  <circle cx="220" cy="200" r="16" fill="#ffc928" stroke="#161616" stroke-width="8"/>
+  <circle cx="215" cy="195" r="5" fill="#fff2b0"/>
+</svg>

@@ -1,0 +1,20 @@
+{
+	"appId": "top.someless.beachbuggy",
+	"appName": "Beach Buggy Racing",
+	"webDir": "www",
+	"backgroundColor": "#0050e0",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"webContentsDebuggingEnabled": true,
+		"allowMixedContent": true
+	},
+	"plugins": {
+		"SystemBars": {
+			"hidden": true,
+			"insetsHandling": "css",
+			"initialViewportFitValueHint": "cover"
+		}
+	}
+}

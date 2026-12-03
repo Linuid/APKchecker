@@ -1,0 +1,1341 @@
+{
+ "source": "CarDB (Stages[3]: 1000 HP), DriverDB, CarSkinDB, ColorDB, DecalDB, ConstantDB Names, VuTemplateAsset/UI/CarDriver_Config",
+ "cars": [
+  {
+   "id": "Buggy",
+   "name": "Beach Buggy",
+   "file": "cars/Buggy.glb",
+   "paint": {
+    "id": "Buggy",
+    "name": "Flames D",
+    "paint": [
+     0.7294,
+     0.102,
+     0.0
+    ],
+    "decal": "Flames",
+    "decalColor": [
+     1.0,
+     0.902,
+     0.1608
+    ]
+   },
+   "model": "Car/Buggy/Buggy_D",
+   "bounds": {
+    "min": [
+     -0.9646,
+     -1.5286,
+     0.3476
+    ],
+    "max": [
+     0.9646,
+     1.7498,
+     1.7787
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    0.02,
+    0.86
+   ],
+   "uiZOffset": 0.1
+  },
+  {
+   "id": "Dune",
+   "name": "Dune Jumper",
+   "file": "cars/Dune.glb",
+   "paint": {
+    "id": "Dune",
+    "name": "Checker D",
+    "paint": [
+     0.0,
+     0.2784,
+     0.8314
+    ],
+    "decal": "Checker",
+    "decalColor": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "model": "Car/Dune/Dune_D",
+   "bounds": {
+    "min": [
+     -0.8086,
+     -1.9686,
+     0.2995
+    ],
+    "max": [
+     0.8086,
+     1.7979,
+     1.8308
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    -0.1,
+    0.8
+   ],
+   "uiZOffset": 0.0
+  },
+  {
+   "id": "Euro",
+   "name": "Lambini",
+   "file": "cars/Euro.glb",
+   "paint": {
+    "id": "Euro",
+    "name": "Rip D",
+    "paint": [
+     0.0,
+     0.2784,
+     0.8314
+    ],
+    "decal": "Rip",
+    "decalColor": [
+     1.0,
+     0.6392,
+     0.0196
+    ]
+   },
+   "model": "Car/Euro/Euro_D",
+   "bounds": {
+    "min": [
+     -1.0736,
+     -1.9236,
+     0.1476
+    ],
+    "max": [
+     1.0736,
+     2.0351,
+     1.4687
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    -0.2,
+    0.78
+   ],
+   "uiZOffset": 0.1
+  },
+  {
+   "id": "MonsterTruck",
+   "name": "Rock Stomper",
+   "file": "cars/MonsterTruck.glb",
+   "paint": {
+    "id": "MonsterTruck",
+    "name": "Tribal D",
+    "paint": [
+     1.0,
+     0.6392,
+     0.0196
+    ],
+    "decal": "Tribal",
+    "decalColor": [
+     0.4784,
+     0.2118,
+     0.0784
+    ]
+   },
+   "model": "Car/MonsterTruck/MonsterTruck_D",
+   "bounds": {
+    "min": [
+     -1.1358,
+     -2.2122,
+     0.4682
+    ],
+    "max": [
+     1.1358,
+     2.276,
+     2.9062
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    0.05,
+    1.92
+   ],
+   "uiZOffset": 0.0
+  },
+  {
+   "id": "Moon",
+   "name": "Lunar Rover",
+   "file": "cars/Moon.glb",
+   "paint": {
+    "id": "Moon",
+    "name": "Stripes D",
+    "paint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decal": "Stripes",
+    "decalColor": [
+     0.549,
+     0.651,
+     0.051
+    ]
+   },
+   "model": "Car/Moon/Moon_D",
+   "bounds": {
+    "min": [
+     -1.1293,
+     -1.8954,
+     0.2035
+    ],
+    "max": [
+     1.1293,
+     2.1166,
+     2.1086
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    0.03,
+    0.85
+   ],
+   "uiZOffset": 0.0
+  },
+  {
+   "id": "Muscle",
+   "name": "Lightning",
+   "file": "cars/Muscle.glb",
+   "paint": {
+    "id": "Muscle",
+    "name": "Number D",
+    "paint": [
+     0.7294,
+     0.102,
+     0.0
+    ],
+    "decal": "Number",
+    "decalColor": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "model": "Car/Muscle/Muscle_D",
+   "bounds": {
+    "min": [
+     -1.129,
+     -2.0024,
+     0.2158
+    ],
+    "max": [
+     1.129,
+     2.1305,
+     1.7089
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    -0.3,
+    0.9
+   ],
+   "uiZOffset": 0.05
+  },
+  {
+   "id": "Rally",
+   "name": "Rally Pro",
+   "file": "cars/Rally.glb",
+   "paint": {
+    "id": "Rally",
+    "name": "Stripes E",
+    "paint": [
+     0.2784,
+     0.0,
+     0.5608
+    ],
+    "decal": "Stripes",
+    "decalColor": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "model": "Car/Rally/Rally_D",
+   "bounds": {
+    "min": [
+     -1.1668,
+     -1.9243,
+     0.2266
+    ],
+    "max": [
+     1.1668,
+     1.9695,
+     1.6514
+    ]
+   },
+   "driverOffset": [
+    -0.01,
+    -0.24,
+    0.84
+   ],
+   "uiZOffset": 0.05
+  },
+  {
+   "id": "Hearse",
+   "name": "Grim Rod",
+   "file": "cars/Hearse.glb",
+   "paint": {
+    "id": "Hearse",
+    "name": "Skull D",
+    "paint": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "decal": "Skull",
+    "decalColor": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "model": "Car/Hearse/Hearse_D",
+   "bounds": {
+    "min": [
+     -1.1403,
+     -2.4253,
+     0.2526
+    ],
+    "max": [
+     1.1403,
+     1.9646,
+     1.9639
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    -0.13,
+    0.9
+   ],
+   "uiZOffset": 0.0
+  },
+  {
+   "id": "PickupTruck",
+   "name": "Rhino",
+   "file": "cars/PickupTruck.glb",
+   "paint": {
+    "id": "PickupTruck",
+    "name": "Rip E",
+    "paint": [
+     1.0,
+     0.902,
+     0.1608
+    ],
+    "decal": "Rip",
+    "decalColor": [
+     0.549,
+     0.651,
+     0.051
+    ]
+   },
+   "model": "Car/PickupTruck/PickupTruck_D",
+   "bounds": {
+    "min": [
+     -1.2695,
+     -2.1333,
+     0.2524
+    ],
+    "max": [
+     1.2693,
+     1.9016,
+     1.9002
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    0.05,
+    1.03
+   ],
+   "uiZOffset": 0.05
+  },
+  {
+   "id": "Formula",
+   "name": "Grand Prix",
+   "file": "cars/Formula.glb",
+   "paint": {
+    "id": "Formula",
+    "name": "Original",
+    "paint": [
+     0.9804,
+     0.4196,
+     0.0392
+    ],
+    "decal": "Number_8",
+    "decalColor": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "model": "Car/Formula/Formula_Default_Ultra",
+   "bounds": {
+    "min": [
+     -0.8613,
+     -2.2551,
+     0.3097
+    ],
+    "max": [
+     0.8613,
+     2.2782,
+     1.7139
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    0.135,
+    0.7
+   ],
+   "uiZOffset": 0.0
+  },
+  {
+   "id": "Supercar",
+   "name": "Killawatt",
+   "file": "cars/Supercar.glb",
+   "paint": {
+    "id": "Supercar",
+    "name": "Original",
+    "paint": [
+     0.0,
+     0.2784,
+     0.8314
+    ],
+    "decal": "Stripes",
+    "decalColor": [
+     0.9804,
+     0.4196,
+     0.0392
+    ]
+   },
+   "model": "Car/Supercar/Supercar_D_highres",
+   "bounds": {
+    "min": [
+     -1.1649,
+     -1.9352,
+     0.234
+    ],
+    "max": [
+     1.1649,
+     2.0484,
+     1.375
+    ]
+   },
+   "driverOffset": [
+    0.0,
+    0.25,
+    0.85
+   ],
+   "uiZOffset": 0.0
+  }
+ ],
+ "drivers": [
+  {
+   "id": "Rad",
+   "name": "Rez",
+   "file": "drivers/Rad.glb",
+   "aiPaint": {
+    "id": "BossRad",
+    "name": "BossRad",
+    "paint": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "decal": "Flames",
+    "decalColor": [
+     0.7294,
+     0.102,
+     0.0
+    ]
+   },
+   "portrait": "ui/drivers/Rad.png"
+  },
+  {
+   "id": "Hula",
+   "name": "Leilani",
+   "file": "drivers/Hula.glb",
+   "aiPaint": {
+    "id": "BossHula",
+    "name": "BossHula",
+    "paint": [
+     0.4706,
+     0.0,
+     0.9098
+    ],
+    "decal": "Tribal",
+    "decalColor": [
+     0.9608,
+     0.6,
+     1.0
+    ]
+   },
+   "portrait": "ui/drivers/Hula.png"
+  },
+  {
+   "id": "BeachBro",
+   "name": "Beach Bro",
+   "file": "drivers/BeachBro.glb",
+   "aiPaint": {
+    "id": "BossBeachBro",
+    "name": "BossBeachBro",
+    "paint": [
+     0.0,
+     0.2784,
+     0.8314
+    ],
+    "decal": "Dots",
+    "decalColor": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "portrait": "ui/drivers/BeachBro.png"
+  },
+  {
+   "id": "Lucha",
+   "name": "El Zipo",
+   "file": "drivers/Lucha.glb",
+   "aiPaint": {
+    "id": "BossLucha",
+    "name": "BossLucha",
+    "paint": [
+     0.9804,
+     0.4196,
+     0.0392
+    ],
+    "decal": "Paisley",
+    "decalColor": [
+     1.0,
+     0.6392,
+     0.0196
+    ]
+   },
+   "portrait": "ui/drivers/Lucha.png"
+  },
+  {
+   "id": "Disco",
+   "name": "Disco Jimmy",
+   "file": "drivers/Disco.glb",
+   "aiPaint": {
+    "id": "BossDisco",
+    "name": "BossDisco",
+    "paint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decal": "Number",
+    "decalColor": [
+     0.4706,
+     0.0,
+     0.9098
+    ]
+   },
+   "portrait": "ui/drivers/Disco.png"
+  },
+  {
+   "id": "Tribal",
+   "name": "Oog-Oog",
+   "file": "drivers/Tribal.glb",
+   "aiPaint": {
+    "id": "BossTribal",
+    "name": "BossTribal",
+    "paint": [
+     0.4118,
+     0.0118,
+     0.0
+    ],
+    "decal": "Tiki",
+    "decalColor": [
+     1.0,
+     0.6392,
+     0.0196
+    ]
+   },
+   "portrait": "ui/drivers/Tribal.png"
+  },
+  {
+   "id": "Roller",
+   "name": "Roxie Roller",
+   "file": "drivers/Roller.glb",
+   "aiPaint": {
+    "id": "BossRoller",
+    "name": "BossRoller",
+    "paint": [
+     0.7294,
+     0.102,
+     0.0
+    ],
+    "decal": "Rip",
+    "decalColor": [
+     0.9804,
+     0.4196,
+     0.0392
+    ]
+   },
+   "portrait": "ui/drivers/Roller.png"
+  },
+  {
+   "id": "Alien",
+   "name": "B'Zorp",
+   "file": "drivers/Alien.glb",
+   "aiPaint": {
+    "id": "BossAlien",
+    "name": "BossAlien",
+    "paint": [
+     0.2588,
+     0.3804,
+     0.1412
+    ],
+    "decal": "Halftone",
+    "decalColor": [
+     0.9804,
+     0.4196,
+     0.0392
+    ]
+   },
+   "portrait": "ui/drivers/Alien.png"
+  },
+  {
+   "id": "Bunny",
+   "name": "Benny",
+   "file": "drivers/Bunny.glb",
+   "aiPaint": {
+    "id": "BossBunny",
+    "name": "BossBunny",
+    "paint": [
+     0.0,
+     0.6118,
+     1.0
+    ],
+    "decal": "Bunny",
+    "decalColor": [
+     0.9098,
+     0.0,
+     0.6784
+    ]
+   },
+   "portrait": "ui/drivers/Bunny.png"
+  },
+  {
+   "id": "Skeleton",
+   "name": "McSkelly",
+   "file": "drivers/Skeleton.glb",
+   "aiPaint": {
+    "id": "BossSkeleton",
+    "name": "BossSkeleton",
+    "paint": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "decal": "Skull",
+    "decalColor": [
+     0.7294,
+     0.102,
+     0.0
+    ]
+   },
+   "portrait": "ui/drivers/Skeleton.png"
+  }
+ ],
+ "paints": [
+  {
+   "id": "FlamesA",
+   "name": "Flames A",
+   "paint": [
+    1.0,
+    0.6392,
+    0.0196
+   ],
+   "decal": "Flames",
+   "decalColor": [
+    0.7294,
+    0.102,
+    0.0
+   ]
+  },
+  {
+   "id": "FlamesB",
+   "name": "Flames B",
+   "paint": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "decal": "Flames",
+   "decalColor": [
+    0.0,
+    0.6118,
+    1.0
+   ]
+  },
+  {
+   "id": "FlamesC",
+   "name": "Flames C",
+   "paint": [
+    0.2353,
+    0.2353,
+    0.2353
+   ],
+   "decal": "Flames",
+   "decalColor": [
+    1.0,
+    0.6392,
+    0.0196
+   ]
+  },
+  {
+   "id": "Buggy",
+   "name": "Flames D",
+   "paint": [
+    0.7294,
+    0.102,
+    0.0
+   ],
+   "decal": "Flames",
+   "decalColor": [
+    1.0,
+    0.902,
+    0.1608
+   ]
+  },
+  {
+   "id": "HalftoneA",
+   "name": "Halftone A",
+   "paint": [
+    0.9608,
+    0.6,
+    1.0
+   ],
+   "decal": "Halftone",
+   "decalColor": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "HalftoneB",
+   "name": "Halftone B",
+   "paint": [
+    0.2353,
+    0.2353,
+    0.2353
+   ],
+   "decal": "Halftone",
+   "decalColor": [
+    0.051,
+    0.7294,
+    0.1098
+   ]
+  },
+  {
+   "id": "HalftoneC",
+   "name": "Halftone C",
+   "paint": [
+    0.0,
+    0.0,
+    0.4314
+   ],
+   "decal": "Halftone",
+   "decalColor": [
+    1.0,
+    0.6392,
+    0.0196
+   ]
+  },
+  {
+   "id": "DotsA",
+   "name": "Dots A",
+   "paint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "decal": "Dots",
+   "decalColor": [
+    0.0,
+    0.2784,
+    0.8314
+   ]
+  },
+  {
+   "id": "DotsB",
+   "name": "Dots B",
+   "paint": [
+    0.4706,
+    0.0,
+    0.9098
+   ],
+   "decal": "Dots",
+   "decalColor": [
+    0.9608,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "id": "DotsC",
+   "name": "Dots C",
+   "paint": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "decal": "Dots",
+   "decalColor": [
+    0.7294,
+    0.102,
+    0.0
+   ]
+  },
+  {
+   "id": "CheckerA",
+   "name": "Checker A",
+   "paint": [
+    0.4706,
+    0.0,
+    0.9098
+   ],
+   "decal": "Checker",
+   "decalColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "CheckerB",
+   "name": "Checker B",
+   "paint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "decal": "Checker",
+   "decalColor": [
+    1.0,
+    0.902,
+    0.1608
+   ]
+  },
+  {
+   "id": "CheckerC",
+   "name": "Checker C",
+   "paint": [
+    0.0,
+    0.6118,
+    1.0
+   ],
+   "decal": "Checker",
+   "decalColor": [
+    0.2784,
+    0.5882,
+    0.5686
+   ]
+  },
+  {
+   "id": "Dune",
+   "name": "Checker D",
+   "paint": [
+    0.0,
+    0.2784,
+    0.8314
+   ],
+   "decal": "Checker",
+   "decalColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "BunnyA",
+   "name": "Bunny A",
+   "paint": [
+    0.4784,
+    0.2118,
+    0.0784
+   ],
+   "decal": "Bunny",
+   "decalColor": [
+    0.9804,
+    0.4196,
+    0.0392
+   ]
+  },
+  {
+   "id": "BunnyB",
+   "name": "Bunny B",
+   "paint": [
+    0.9804,
+    0.4196,
+    0.0392
+   ],
+   "decal": "Bunny",
+   "decalColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "BunnyC",
+   "name": "Bunny C",
+   "paint": [
+    0.7294,
+    0.102,
+    0.0
+   ],
+   "decal": "Bunny",
+   "decalColor": [
+    0.9804,
+    0.4196,
+    0.0392
+   ]
+  },
+  {
+   "id": "TribalA",
+   "name": "Tribal A",
+   "paint": [
+    0.0,
+    0.6118,
+    1.0
+   ],
+   "decal": "Tribal",
+   "decalColor": [
+    0.0,
+    0.2784,
+    0.8314
+   ]
+  },
+  {
+   "id": "TribalB",
+   "name": "Tribal B",
+   "paint": [
+    0.7294,
+    0.102,
+    0.0
+   ],
+   "decal": "Tribal",
+   "decalColor": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "TribalC",
+   "name": "Tribal C",
+   "paint": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "decal": "Tribal",
+   "decalColor": [
+    0.2353,
+    0.2353,
+    0.2353
+   ]
+  },
+  {
+   "id": "MonsterTruck",
+   "name": "Tribal D",
+   "paint": [
+    1.0,
+    0.6392,
+    0.0196
+   ],
+   "decal": "Tribal",
+   "decalColor": [
+    0.4784,
+    0.2118,
+    0.0784
+   ]
+  },
+  {
+   "id": "TikiA",
+   "name": "Tiki A",
+   "paint": [
+    0.9804,
+    0.4196,
+    0.0392
+   ],
+   "decal": "Tiki",
+   "decalColor": [
+    0.4118,
+    0.0118,
+    0.0
+   ]
+  },
+  {
+   "id": "TikiB",
+   "name": "Tiki B",
+   "paint": [
+    0.2588,
+    0.3804,
+    0.1412
+   ],
+   "decal": "Tiki",
+   "decalColor": [
+    1.0,
+    0.6392,
+    0.0196
+   ]
+  },
+  {
+   "id": "TikiC",
+   "name": "Tiki C",
+   "paint": [
+    0.549,
+    0.651,
+    0.051
+   ],
+   "decal": "Tiki",
+   "decalColor": [
+    1.0,
+    0.902,
+    0.1608
+   ]
+  },
+  {
+   "id": "SkullA",
+   "name": "Skull A",
+   "paint": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "decal": "Skull",
+   "decalColor": [
+    0.7294,
+    0.102,
+    0.0
+   ]
+  },
+  {
+   "id": "SkullB",
+   "name": "Skull B",
+   "paint": [
+    0.0,
+    0.0,
+    0.4314
+   ],
+   "decal": "Skull",
+   "decalColor": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "SkullC",
+   "name": "Skull C",
+   "paint": [
+    0.4118,
+    0.0118,
+    0.0
+   ],
+   "decal": "Skull",
+   "decalColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hearse",
+   "name": "Skull D",
+   "paint": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "decal": "Skull",
+   "decalColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "StripesA",
+   "name": "Stripes A",
+   "paint": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "decal": "Stripes",
+   "decalColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "StripesB",
+   "name": "Stripes B",
+   "paint": [
+    0.0,
+    0.2784,
+    0.8314
+   ],
+   "decal": "Stripes",
+   "decalColor": [
+    0.9608,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "id": "StripesC",
+   "name": "Stripes C",
+   "paint": [
+    0.2353,
+    0.2353,
+    0.2353
+   ],
+   "decal": "Stripes",
+   "decalColor": [
+    1.0,
+    0.6392,
+    0.0196
+   ]
+  },
+  {
+   "id": "Moon",
+   "name": "Stripes D",
+   "paint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "decal": "Stripes",
+   "decalColor": [
+    0.549,
+    0.651,
+    0.051
+   ]
+  },
+  {
+   "id": "Rally",
+   "name": "Stripes E",
+   "paint": [
+    0.2784,
+    0.0,
+    0.5608
+   ],
+   "decal": "Stripes",
+   "decalColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "RipA",
+   "name": "Rip A",
+   "paint": [
+    0.2784,
+    0.0,
+    0.5608
+   ],
+   "decal": "Rip",
+   "decalColor": [
+    1.0,
+    0.902,
+    0.1608
+   ]
+  },
+  {
+   "id": "RipB",
+   "name": "Rip B",
+   "paint": [
+    0.549,
+    0.651,
+    0.051
+   ],
+   "decal": "Rip",
+   "decalColor": [
+    0.0,
+    0.2314,
+    0.0196
+   ]
+  },
+  {
+   "id": "RipC",
+   "name": "Rip C",
+   "paint": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "decal": "Rip",
+   "decalColor": [
+    0.051,
+    0.7294,
+    0.1098
+   ]
+  },
+  {
+   "id": "Euro",
+   "name": "Rip D",
+   "paint": [
+    0.0,
+    0.2784,
+    0.8314
+   ],
+   "decal": "Rip",
+   "decalColor": [
+    1.0,
+    0.6392,
+    0.0196
+   ]
+  },
+  {
+   "id": "PaisleyA",
+   "name": "Paisley A",
+   "paint": [
+    1.0,
+    0.902,
+    0.1608
+   ],
+   "decal": "Paisley",
+   "decalColor": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "PaisleyB",
+   "name": "Paisley B",
+   "paint": [
+    0.9608,
+    0.6,
+    1.0
+   ],
+   "decal": "Paisley",
+   "decalColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "PaisleyC",
+   "name": "Paisley C",
+   "paint": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "decal": "Paisley",
+   "decalColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "NumberA",
+   "name": "Number A",
+   "paint": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "decal": "Number",
+   "decalColor": [
+    1.0,
+    0.6392,
+    0.0196
+   ]
+  },
+  {
+   "id": "NumberB",
+   "name": "Number B",
+   "paint": [
+    1.0,
+    0.902,
+    0.1608
+   ],
+   "decal": "Number",
+   "decalColor": [
+    0.051,
+    0.7294,
+    0.1098
+   ]
+  },
+  {
+   "id": "NumberC",
+   "name": "Number C",
+   "paint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "decal": "Number",
+   "decalColor": [
+    0.2784,
+    0.5882,
+    0.5686
+   ]
+  }
+ ],
+ "decals": {
+  "Bunny": "cars/decals/Bunny.png",
+  "Checker": "cars/decals/Checker.png",
+  "Dots": "cars/decals/Dots.png",
+  "Flames": "cars/decals/Flames.png",
+  "Halftone": "cars/decals/Halftone.png",
+  "Number": "cars/decals/Number.png",
+  "Number_8": "cars/decals/Number_8.png",
+  "Paisley": "cars/decals/Paisley.png",
+  "Rip": "cars/decals/Rip.png",
+  "Skull": "cars/decals/Skull.png",
+  "Stripes": "cars/decals/Stripes.png",
+  "Tiki": "cars/decals/Tiki.png",
+  "Tribal": "cars/decals/Tribal.png"
+ },
+ "aiCars": [
+  "Buggy",
+  "Dune",
+  "Euro",
+  "MonsterTruck",
+  "Moon",
+  "Muscle",
+  "Rally",
+  "Hearse"
+ ],
+ "view": {
+  "rect": [
+   100,
+   100,
+   880,
+   453
+  ],
+  "cameraOffset": [
+   0,
+   -3,
+   1
+  ],
+  "turnRate": 0.785398,
+  "fadeRate": 2.0,
+  "fov": 70.0,
+  "near": 0.5,
+  "far": 400
+ },
+ "footers": {
+  "car": "Choose your Car.",
+  "driver": "Choose your Driver.",
+  "paint": "Choose your Paint."
+ }
+}

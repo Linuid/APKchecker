@@ -1,0 +1,119 @@
+{
+ "source": "ConstantDB Names/Tracks, VuStringAsset/en; then Tutorial and LavaB (tools/web_tracks.py: names and pictures this remake's)",
+ "stages": [
+  {
+   "name": "100 HP",
+   "image": "ui/stage_0.png"
+  },
+  {
+   "name": "250 HP",
+   "image": "ui/stage_1.png"
+  },
+  {
+   "name": "500 HP",
+   "image": "ui/stage_2.png"
+  },
+  {
+   "name": "1000 HP",
+   "image": "ui/stage_3.png"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "VillageA",
+   "name": "Shark Harbor",
+   "image": "ui/tracks/VillageA.webp"
+  },
+  {
+   "id": "BeachB",
+   "name": "Crab Cove",
+   "image": "ui/tracks/BeachB.webp"
+  },
+  {
+   "id": "JungleA",
+   "name": "Dino Jungle",
+   "image": "ui/tracks/JungleA.webp"
+  },
+  {
+   "id": "VillageB",
+   "name": "Fiesta Village",
+   "image": "ui/tracks/VillageB.webp"
+  },
+  {
+   "id": "VillageC",
+   "name": "Spooky Shores",
+   "image": "ui/tracks/VillageC.webp"
+  },
+  {
+   "id": "SwampB",
+   "name": "Tiki Temple",
+   "image": "ui/tracks/SwampB.webp"
+  },
+  {
+   "id": "CaveA",
+   "name": "Mushroom Grotto",
+   "image": "ui/tracks/CaveA.webp"
+  },
+  {
+   "id": "UnderwaterA",
+   "name": "Aquarius",
+   "image": "ui/tracks/UnderwaterA.webp"
+  },
+  {
+   "id": "BeachA",
+   "name": "Paradise Beach",
+   "image": "ui/tracks/BeachA.webp"
+  },
+  {
+   "id": "IceB",
+   "name": "Glacier Gulch",
+   "image": "ui/tracks/IceB.webp"
+  },
+  {
+   "id": "IceLavaA",
+   "name": "Fire & Ice",
+   "image": "ui/tracks/IceLavaA.webp"
+  },
+  {
+   "id": "SwampA",
+   "name": "Misty Marsh",
+   "image": "ui/tracks/SwampA.webp"
+  },
+  {
+   "id": "AlienA",
+   "name": "Red Planet",
+   "image": "ui/tracks/AlienA.webp"
+  },
+  {
+   "id": "IceA",
+   "name": "Blizzard Vale",
+   "image": "ui/tracks/IceA.webp"
+  },
+  {
+   "id": "LavaA",
+   "name": "Death Bat Alley",
+   "image": "ui/tracks/LavaA.webp"
+  },
+  {
+   "id": "Tutorial",
+   "name": "Tutorial Bay",
+   "image": "ui/tracks/Tutorial.webp"
+  },
+  {
+   "id": "LavaB",
+   "name": "Magma Mountain",
+   "image": "ui/tracks/LavaB.webp"
+  },
+  {
+   "id": "SunsetSummit",
+   "name": "Sunset Summit",
+   "image": "ui/tracks/SunsetSummit.webp",
+   "laps": 1,
+   "since": "1.3"
+  }
+ ],
+ "footers": {
+  "stages": "Choose your Engine class. Higher HP is faster and more challenging.",
+  "tracks": "Choose the Track for your Race."
+ }
+}

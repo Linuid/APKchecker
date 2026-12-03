@@ -1,0 +1,1336 @@
+{
+ "source": "VuPfxAsset/Generic Fireworks/*, VuProjectAsset/Screens/Credits",
+ "effects": {
+  "LargeA": {
+   "duration": 4,
+   "patterns": [
+    {
+     "name": "Fireball sparks",
+     "texture": "Flare_soft",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": true,
+       "spawnPerSecond": 700.0,
+       "maxSpawnCount": 70,
+       "lifespan": [
+        2.0,
+        3.0
+       ],
+       "color": [
+        [
+         11,
+         30,
+         200,
+         255
+        ],
+        [
+         129,
+         131,
+         194,
+         255
+        ]
+       ],
+       "scale": [
+        1.5,
+        1.0
+       ],
+       "position": [
+        [
+         -1.0,
+         -1.0,
+         -1.0
+        ],
+        [
+         1.0,
+         1.0,
+         1.0
+        ]
+       ],
+       "velocity": [
+        [
+         56.0,
+         56.0,
+         56.0
+        ],
+        [
+         60.0,
+         60.0,
+         60.0
+        ]
+       ],
+       "rotation": [
+        -20.0,
+        60.0
+       ],
+       "angularVelocity": [
+        0.0,
+        50.0
+       ],
+       "stretch": [
+        0.0,
+        0.2
+       ]
+      },
+      {
+       "type": "dampenVelocity",
+       "startDelay": 0.3,
+       "amount": 3
+      },
+      {
+       "type": "accelerate",
+       "startDelay": 0.1,
+       "acceleration": [
+        0.0,
+        0.0,
+        -20
+       ]
+      },
+      {
+       "type": "scale",
+       "startDelay": 0.5,
+       "rate": -1.0
+      }
+     ]
+    },
+    {
+     "name": "Fireball sparks01",
+     "texture": "Flare_soft",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": true,
+       "spawnPerSecond": 700.0,
+       "maxSpawnCount": 70,
+       "lifespan": [
+        2.0,
+        3.0
+       ],
+       "color": [
+        [
+         11,
+         30,
+         200,
+         255
+        ],
+        [
+         129,
+         131,
+         194,
+         255
+        ]
+       ],
+       "scale": [
+        1.5,
+        3.0
+       ],
+       "position": [
+        [
+         -1.0,
+         -1.0,
+         -1.0
+        ],
+        [
+         1.0,
+         1.0,
+         1.0
+        ]
+       ],
+       "velocity": [
+        [
+         56.0,
+         56.0,
+         56.0
+        ],
+        [
+         60.0,
+         60.0,
+         60.0
+        ]
+       ],
+       "rotation": [
+        -20.0,
+        60.0
+       ],
+       "angularVelocity": [
+        0.0,
+        50.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "dampenVelocity",
+       "startDelay": 0.3,
+       "amount": 3
+      },
+      {
+       "type": "accelerate",
+       "startDelay": 0.1,
+       "acceleration": [
+        0.0,
+        0.0,
+        -20
+       ]
+      },
+      {
+       "type": "scale",
+       "startDelay": 0.5,
+       "rate": -1.0
+      }
+     ]
+    },
+    {
+     "name": "Shockwave",
+     "texture": "Sphere_mask",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": false,
+       "spawnPerSecond": 300.0,
+       "maxSpawnCount": 1,
+       "lifespan": [
+        4.0,
+        4.0
+       ],
+       "color": [
+        [
+         49,
+         0,
+         118,
+         100
+        ],
+        [
+         57,
+         18,
+         112,
+         100
+        ]
+       ],
+       "scale": [
+        1.0,
+        1.0
+       ],
+       "position": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       "velocity": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       "rotation": [
+        0.0,
+        0.0
+       ],
+       "angularVelocity": [
+        0.0,
+        0.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "alpha",
+       "startDelay": 0.5,
+       "rate": -1.5
+      },
+      {
+       "type": "scale",
+       "startDelay": 0.0,
+       "rate": 110.0
+      }
+     ]
+    },
+    {
+     "name": "Sparkflash",
+     "texture": "Flare_sparks",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": true,
+       "spawnPerSecond": 20.0,
+       "maxSpawnCount": 5,
+       "lifespan": [
+        0.2,
+        0.2
+       ],
+       "color": [
+        [
+         255,
+         242,
+         138,
+         255
+        ],
+        [
+         169,
+         171,
+         255,
+         255
+        ]
+       ],
+       "scale": [
+        10.0,
+        16.0
+       ],
+       "position": [
+        [
+         -1.0,
+         -1.0,
+         -1.0
+        ],
+        [
+         1.0,
+         1.0,
+         1.0
+        ]
+       ],
+       "velocity": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         4.0,
+         4.0,
+         4.0
+        ]
+       ],
+       "rotation": [
+        0.0,
+        360.0
+       ],
+       "angularVelocity": [
+        0.0,
+        0.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "alpha",
+       "startDelay": 0.3,
+       "rate": -8
+      }
+     ]
+    }
+   ]
+  },
+  "LargeB": {
+   "duration": 4,
+   "patterns": [
+    {
+     "name": "Fireball sparks",
+     "texture": "Flare_soft",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": true,
+       "spawnPerSecond": 700.0,
+       "maxSpawnCount": 150,
+       "lifespan": [
+        2.0,
+        3.0
+       ],
+       "color": [
+        [
+         181,
+         52,
+         50,
+         255
+        ],
+        [
+         20,
+         222,
+         40,
+         255
+        ]
+       ],
+       "scale": [
+        1.0,
+        2.0
+       ],
+       "position": [
+        [
+         -1.0,
+         -1.0,
+         -1.0
+        ],
+        [
+         1.0,
+         1.0,
+         1.0
+        ]
+       ],
+       "velocity": [
+        [
+         56.0,
+         56.0,
+         56.0
+        ],
+        [
+         60.0,
+         60.0,
+         60.0
+        ]
+       ],
+       "rotation": [
+        -20.0,
+        60.0
+       ],
+       "angularVelocity": [
+        0.0,
+        50.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "dampenVelocity",
+       "startDelay": 0.5,
+       "amount": 1.5
+      },
+      {
+       "type": "accelerate",
+       "startDelay": 0.1,
+       "acceleration": [
+        0.0,
+        0.0,
+        -20
+       ]
+      },
+      {
+       "type": "scale",
+       "startDelay": 0.5,
+       "rate": -1.0
+      }
+     ]
+    },
+    {
+     "name": "Shockwave",
+     "texture": "Sphere_mask",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": false,
+       "spawnPerSecond": 300.0,
+       "maxSpawnCount": 1,
+       "lifespan": [
+        4.0,
+        4.0
+       ],
+       "color": [
+        [
+         118,
+         118,
+         79,
+         255
+        ],
+        [
+         122,
+         121,
+         81,
+         255
+        ]
+       ],
+       "scale": [
+        1.0,
+        1.0
+       ],
+       "position": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       "velocity": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       "rotation": [
+        0.0,
+        0.0
+       ],
+       "angularVelocity": [
+        0.0,
+        0.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "alpha",
+       "startDelay": 0.0,
+       "rate": -1.5
+      },
+      {
+       "type": "scale",
+       "startDelay": 0.0,
+       "rate": 110.0
+      }
+     ]
+    },
+    {
+     "name": "Sparkflash",
+     "texture": "Flare_sparks",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": true,
+       "spawnPerSecond": 40.0,
+       "maxSpawnCount": 5,
+       "lifespan": [
+        0.2,
+        0.2
+       ],
+       "color": [
+        [
+         255,
+         77,
+         71,
+         255
+        ],
+        [
+         23,
+         255,
+         50,
+         255
+        ]
+       ],
+       "scale": [
+        10.0,
+        16.0
+       ],
+       "position": [
+        [
+         -1.0,
+         -1.0,
+         -1.0
+        ],
+        [
+         1.0,
+         1.0,
+         1.0
+        ]
+       ],
+       "velocity": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         4.0,
+         4.0,
+         4.0
+        ]
+       ],
+       "rotation": [
+        0.0,
+        360.0
+       ],
+       "angularVelocity": [
+        0.0,
+        0.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "alpha",
+       "startDelay": 0.0,
+       "rate": -8
+      }
+     ]
+    }
+   ]
+  },
+  "MedA": {
+   "duration": 4,
+   "patterns": [
+    {
+     "name": "Fireball sparks",
+     "texture": "Flare_soft",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": true,
+       "spawnPerSecond": 700.0,
+       "maxSpawnCount": 100,
+       "lifespan": [
+        2.0,
+        3.0
+       ],
+       "color": [
+        [
+         217,
+         190,
+         91,
+         255
+        ],
+        [
+         255,
+         235,
+         14,
+         255
+        ]
+       ],
+       "scale": [
+        0.5,
+        1.5
+       ],
+       "position": [
+        [
+         -1.0,
+         -1.0,
+         -1.0
+        ],
+        [
+         1.0,
+         1.0,
+         1.0
+        ]
+       ],
+       "velocity": [
+        [
+         30.0,
+         30.0,
+         30.0
+        ],
+        [
+         35.0,
+         35.0,
+         35.0
+        ]
+       ],
+       "rotation": [
+        -20.0,
+        60.0
+       ],
+       "angularVelocity": [
+        0.0,
+        50.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "dampenVelocity",
+       "startDelay": 0.5,
+       "amount": 1.5
+      },
+      {
+       "type": "accelerate",
+       "startDelay": 0.1,
+       "acceleration": [
+        0.0,
+        0.0,
+        -20
+       ]
+      },
+      {
+       "type": "scale",
+       "startDelay": 0.5,
+       "rate": -1.0
+      }
+     ]
+    },
+    {
+     "name": "Fireball sparks01",
+     "texture": "Flare_soft",
+     "startDelay": 0.5,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": true,
+       "spawnPerSecond": 700.0,
+       "maxSpawnCount": 100,
+       "lifespan": [
+        2.0,
+        3.0
+       ],
+       "color": [
+        [
+         11,
+         30,
+         200,
+         255
+        ],
+        [
+         129,
+         131,
+         194,
+         255
+        ]
+       ],
+       "scale": [
+        1.0,
+        2.0
+       ],
+       "position": [
+        [
+         -1.0,
+         -1.0,
+         -1.0
+        ],
+        [
+         1.0,
+         1.0,
+         1.0
+        ]
+       ],
+       "velocity": [
+        [
+         40.0,
+         40.0,
+         40.0
+        ],
+        [
+         45.0,
+         45.0,
+         45.0
+        ]
+       ],
+       "rotation": [
+        -20.0,
+        60.0
+       ],
+       "angularVelocity": [
+        0.0,
+        50.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "dampenVelocity",
+       "startDelay": 0.5,
+       "amount": 1.5
+      },
+      {
+       "type": "accelerate",
+       "startDelay": 0.1,
+       "acceleration": [
+        0.0,
+        0.0,
+        -20
+       ]
+      },
+      {
+       "type": "scale",
+       "startDelay": 0.5,
+       "rate": -1.0
+      }
+     ]
+    },
+    {
+     "name": "Shockwave01",
+     "texture": "Sphere_mask",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": false,
+       "spawnPerSecond": 300.0,
+       "maxSpawnCount": 1,
+       "lifespan": [
+        4.0,
+        4.0
+       ],
+       "color": [
+        [
+         118,
+         118,
+         79,
+         255
+        ],
+        [
+         122,
+         121,
+         81,
+         255
+        ]
+       ],
+       "scale": [
+        1.0,
+        1.0
+       ],
+       "position": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       "velocity": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       "rotation": [
+        0.0,
+        0.0
+       ],
+       "angularVelocity": [
+        0.0,
+        0.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "alpha",
+       "startDelay": 0.0,
+       "rate": -1.8
+      },
+      {
+       "type": "scale",
+       "startDelay": 0.0,
+       "rate": 80.0
+      }
+     ]
+    },
+    {
+     "name": "Sparkflash01",
+     "texture": "Flare_sparks",
+     "startDelay": 0.0,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": true,
+       "spawnPerSecond": 40.0,
+       "maxSpawnCount": 5,
+       "lifespan": [
+        0.2,
+        0.2
+       ],
+       "color": [
+        [
+         255,
+         252,
+         211,
+         255
+        ],
+        [
+         255,
+         255,
+         255,
+         255
+        ]
+       ],
+       "scale": [
+        10.0,
+        16.0
+       ],
+       "position": [
+        [
+         -1.0,
+         -1.0,
+         -1.0
+        ],
+        [
+         1.0,
+         1.0,
+         1.0
+        ]
+       ],
+       "velocity": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         4.0,
+         4.0,
+         4.0
+        ]
+       ],
+       "rotation": [
+        0.0,
+        360.0
+       ],
+       "angularVelocity": [
+        0.0,
+        0.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "alpha",
+       "startDelay": 0.0,
+       "rate": -8
+      }
+     ]
+    },
+    {
+     "name": "Sparkflash02",
+     "texture": "Flare_sparks",
+     "startDelay": 0.5,
+     "maxStretch": null,
+     "processes": [
+      {
+       "type": "emit",
+       "directional": true,
+       "spawnPerSecond": 40.0,
+       "maxSpawnCount": 5,
+       "lifespan": [
+        0.2,
+        0.2
+       ],
+       "color": [
+        [
+         255,
+         252,
+         211,
+         255
+        ],
+        [
+         255,
+         255,
+         255,
+         255
+        ]
+       ],
+       "scale": [
+        10.0,
+        16.0
+       ],
+       "position": [
+        [
+         -1.0,
+         -1.0,
+         -1.0
+        ],
+        [
+         1.0,
+         1.0,
+         1.0
+        ]
+       ],
+       "velocity": [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         4.0,
+         4.0,
+         4.0
+        ]
+       ],
+       "rotation": [
+        0.0,
+        360.0
+       ],
+       "angularVelocity": [
+        0.0,
+        0.0
+       ],
+       "stretch": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "alpha",
+       "startDelay": 0.0,
+       "rate": -8
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "credits": {
+  "regions": [
+   {
+    "name": "LL",
+    "x": 200,
+    "y": 500,
+    "anchor": [
+     "left",
+     "none"
+    ],
+    "rect": [
+     -150,
+     -125,
+     300,
+     250
+    ],
+    "fireworks": [
+     {
+      "effect": "LargeA",
+      "position": [
+       67.4065,
+       -8.154,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "LargeB",
+      "position": [
+       75.5547,
+       -0.3545,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "MedA",
+      "position": [
+       62.3052,
+       2.0597,
+       77.2205
+      ],
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "name": "LM",
+    "x": 540,
+    "y": 500,
+    "anchor": [
+     "left-right",
+     "none"
+    ],
+    "rect": [
+     -150,
+     -125,
+     300,
+     250
+    ],
+    "fireworks": [
+     {
+      "effect": "LargeA",
+      "position": [
+       28.8454,
+       -7.7481,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "LargeB",
+      "position": [
+       19.0759,
+       2.19,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "MedA",
+      "position": [
+       37.662,
+       3.6882,
+       77.2205
+      ],
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "name": "LR",
+    "x": 880,
+    "y": 500,
+    "anchor": [
+     "right",
+     "none"
+    ],
+    "rect": [
+     -150,
+     -125,
+     300,
+     250
+    ],
+    "fireworks": [
+     {
+      "effect": "LargeA",
+      "position": [
+       -18.0449,
+       -10.9561,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "LargeB",
+      "position": [
+       -3.3719,
+       -6.3187,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "MedA",
+      "position": [
+       -12.4266,
+       2.0597,
+       77.2205
+      ],
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "name": "UL",
+    "x": 200,
+    "y": 200,
+    "anchor": [
+     "left",
+     "none"
+    ],
+    "rect": [
+     -150,
+     -125,
+     300,
+     250
+    ],
+    "fireworks": [
+     {
+      "effect": "LargeA",
+      "position": [
+       60.9401,
+       36.1281,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "LargeB",
+      "position": [
+       68.3069,
+       24.4839,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "MedA",
+      "position": [
+       76.1557,
+       33.5808,
+       77.2205
+      ],
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "name": "UM",
+    "x": 540,
+    "y": 200,
+    "anchor": [
+     "left-right",
+     "none"
+    ],
+    "rect": [
+     -150,
+     -125,
+     300,
+     250
+    ],
+    "fireworks": [
+     {
+      "effect": "LargeA",
+      "position": [
+       28.6565,
+       31.3137,
+       76.4582
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "LargeB",
+      "position": [
+       17.7194,
+       25.0946,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "MedA",
+      "position": [
+       38.7202,
+       24.0434,
+       77.2205
+      ],
+      "weight": 1
+     }
+    ]
+   },
+   {
+    "name": "UR",
+    "x": 880,
+    "y": 200,
+    "anchor": [
+     "right",
+     "none"
+    ],
+    "rect": [
+     -150,
+     -125,
+     300,
+     250
+    ],
+    "fireworks": [
+     {
+      "effect": "LargeA",
+      "position": [
+       -15.4298,
+       21.9681,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "LargeB",
+      "position": [
+       -6.2211,
+       33.9946,
+       77.2205
+      ],
+      "weight": 1
+     },
+     {
+      "effect": "MedA",
+      "position": [
+       -21.7952,
+       34.3981,
+       77.2205
+      ],
+      "weight": 1
+     }
+    ]
+   }
+  ],
+  "auto": [
+   {
+    "region": "UL",
+    "weight": 1
+   },
+   {
+    "region": "UM",
+    "weight": 1
+   },
+   {
+    "region": "UR",
+    "weight": 1
+   },
+   {
+    "region": "LL",
+    "weight": 1
+   },
+   {
+    "region": "LM",
+    "weight": 1
+   },
+   {
+    "region": "LR",
+    "weight": 1
+   }
+  ],
+  "firstDelay": [
+   1.0,
+   0.0
+  ],
+  "delay": [
+   1.5,
+   1.5
+  ],
+  "sound": [
+   27.2184,
+   10.5805,
+   85.0395
+  ]
+ }
+}

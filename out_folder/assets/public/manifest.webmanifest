@@ -1,0 +1,16 @@
+{
+  "name": "Beach Buggy Racing",
+  "short_name": "Beach Buggy",
+  "description": "Beach Buggy Racing in the browser: races on the game's 15 tracks with its cars, drivers and power-ups.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0050e0",
+  "theme_color": "#0050e0",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

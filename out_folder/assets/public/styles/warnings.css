@@ -1,0 +1,15 @@
+/* The race HUD's warnings (warnings-hud.js): HUD_Buttons' "Warnings" group, the VuHUDTextElementEntity
+   texts "Wrong Way" and "Out of Bounds" (font HUD_Warning: 100, yellow (255, 230, 41) with a dark red
+   (166, 2, 0) outline, the .hud-warning-font of main.css). Both sit at (540, 300) of the 1080 x 720
+   layout with no anchor: centred across, their bottom on 300 (Horizontal Alignment center,
+   Vertical Alignment bottom, a rect 0 x 0). Their opacity is the fade the script drives. */
+.warnings-hud { position: absolute; inset: 0; pointer-events: none; }
+.warnings-hud__text {
+  --x: 540;
+  --y: 300;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+  translate: -50% -100%;
+  opacity: 0;
+}
