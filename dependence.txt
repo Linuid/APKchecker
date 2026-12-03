@@ -1,0 +1,10 @@
+
+=================>
+DEPENDENCIES LIST>
+=================>
+-
+-APKTOOL
+-
+-ANDROGUARD
+-
+-
