@@ -24,4 +24,4 @@ python checker.py
 echo ..............
 echo ----
 echo ALL DONE
-
+rm -rf out_folder permissions.txt
