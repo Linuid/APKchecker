@@ -7,9 +7,9 @@ permissions the app needs and the program can tell a user which permissions may 
 ## Compiling
 You can start the program by running
 
-[Chmod +x apkread.sh]
+[Chmod +x apkread.sh][8]
 
-Then finally initialize by running [./apkread.sh]
+Then finally initialize by running [./apkread.sh][8]
 
 ## Dependencies include
 -AndroGuard
