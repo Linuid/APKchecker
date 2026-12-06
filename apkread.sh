@@ -2,7 +2,7 @@
 echo Whats your app name?
 app=$(python3 app.py)
 echo Now what is its apk files path?
-result=$(python3 Apk_autopsy.py)
+result=$(python3 pathfinder.py)
 echo "Python said: $result"
 echo Decompiling apk...
 
