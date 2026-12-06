@@ -3,8 +3,8 @@ import os
 
 #print("Enter you apk's filepath: ")
 #print("Whats your apk name")
-apk=(input(""))
-print(apk)
+apkpath=(input(""))
+print(apkpath)
 
 
 
