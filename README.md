@@ -12,6 +12,5 @@ Chmod +x apkread.sh
 Then finally initialize by running ./apkread.sh
 
 ## Dependencies include
--AndroGuard
-
--Apktool
+- AndroGuard
+- Apktool
