@@ -13,8 +13,14 @@ with open("permissions.txt") as f:
 
 #a=input("")
 if "DUMP"in contents:
-	print(f"{RED}Warning: Dump found!{RESET}")
+	print(f"{RED}Warning: DUMP found!{RESET}")
 
 if "INTERNET" in contents:
-	print(f"{GREEN}The app uses internet{RESET}")
+	print(f"{RED}The app uses INTERNET{RESET}")
+
+if "LOCATION" in contents:
+	print(f"{RED}This app uses LOCATION SEVICES{RESET}")
+
+if "MICROPHONE" in contents:
+	print(f"{RED}This app uses your MICROPHONE{RESET}")
 
