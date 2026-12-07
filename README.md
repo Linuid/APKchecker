@@ -4,7 +4,7 @@ of their apk file on their system and the APK name. The project also works by us
 input from python to find and locate the APK, decompile, and extract the required
 permissions the app needs and the program can tell a user which permissions may be dangerous
 
-## Compiling
+## How to Use
 You can start the program by running
 
 Chmod +x apkread.sh
